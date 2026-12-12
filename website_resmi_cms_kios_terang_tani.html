@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIOS TERANG TANI - Solusi Kebutuhan Pupuk Pertanian Indramayu</title>
+  <meta name="description" content="Kios Terang Tani menyediakan kebutuhan pupuk pertanian bersubsidi, non-subsidi, pupuk organik, dan edukasi pemupukan di Cikedung Lor, Kecamatan Cikedung, Kabupaten Indramayu." />
+  <meta property="og:title" content="KIOS TERANG TANI - Solusi Kebutuhan Pupuk Pertanian" />
+  <meta property="og:description" content="Pusat penyediaan pupuk pertanian terpercaya di Cikedung Lor, Kab. Indramayu." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064e3b'/%3E%3Cpath d='M32 48V24m0 0c0-8 8-14 16-14 0 8-6 14-16 14zm0 6c0-7-7-12-14-12 0 7 5 12 14 12z' stroke='%23facc15' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-emerald-800 selection:text-white">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[120] hidden">
+    <div id="toast-box" class="flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-2xl border bg-emerald-950 text-white border-emerald-700 text-sm font-semibold">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HALAMAN PUBLIK WEBSITE (PUBLIC VIEW)
+       ======================================================================== -->
+  <div id="public-app" class="min-h-screen flex flex-col">
+    <!-- BANNER PROMOSI ATAS -->
+    <div id="promo-banner" class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-amber-200 text-xs sm:text-sm py-2 px-4 text-center border-b border-emerald-800">
+      <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+        <i data-lucide="sprout" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="promo-banner-text" class="font-medium tracking-wide"></span>
+      </div>
+    </div>
+
+    <!-- 1. HEADER IDENTITAS RESMI -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-emerald-100">
+      <div class="bg-gradient-to-r from-white via-emerald-50/40 to-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+          <!-- Kiri: Identitas Kementerian Pertanian RI & Pupuk Indonesia -->
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-5">
+            <div class="flex items-center gap-2.5">
+              <img id="header-kementan-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_Kementerian_Pertanian_Republik_Indonesia.svg" alt="Logo Kementerian Pertanian RI" class="h-11 sm:h-12 w-auto object-contain" onerror="this.style.display='none'" />
+              <div class="leading-tight border-r border-slate-200 pr-3 sm:pr-4">
+                <div class="text-[11px] sm:text-xs font-extrabold tracking-wider text-emerald-900">KEMENTERIAN PERTANIAN</div>
+                <div class="text-[10px] sm:text-[11px] font-bold tracking-widest text-amber-600">REPUBLIK INDONESIA</div>
+              </div>
+            </div>
+            <div class="flex items-center">
+              <img id="header-pi-logo" src="https://upload.wikimedia.org/wikipedia/commons/d/da/Logo_Pupuk_Indonesia_%28Persero%29.png" alt="Logo Pupuk Indonesia (Persero)" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'" />
+            </div>
+          </div>
+
+          <!-- Kanan: Identitas Usaha KIOS TERANG TANI -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center text-amber-300 shadow-md">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <div class="text-center md:text-right">
+              <h1 id="header-store-name" class="text-lg sm:text-xl font-black tracking-tight text-emerald-950 leading-none">KIOS TERANG TANI</h1>
+              <p class="text-[11px] text-emerald-700 font-medium mt-1">Sarana Produksi &amp; Pupuk Pertanian • Cikedung, Indramayu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. NAVIGASI UTAMA -->
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-14">
+          <div class="hidden lg:flex items-center space-x-1">
+            <a href="#beranda" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-all">Beranda</a>
+            <a href="#profil" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-all">Profil Kami</a>
+            <a href="#produk" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-all">Produk Pupuk</a>
+            <a href="#informasi" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-all">Informasi Pertanian</a>
+            <a href="#galeri" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-all">Galeri</a>
+            <a href="#hubungi-kami" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition-all">Hubungi Kami</a>
+          </div>
+
+          <div class="flex items-center justify-between w-full lg:w-auto gap-3">
+            <span class="lg:hidden text-xs font-bold text-emerald-900 uppercase tracking-wider">Menu Navigasi</span>
+            <div class="flex items-center gap-2">
+              <button onclick="openAdminRoute()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-400 text-emerald-950 shadow-sm transition-all">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span id="nav-admin-btn-text">Login Admin</span>
+              </button>
+              <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-emerald-50" aria-label="Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+          <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50">Beranda</a>
+          <a href="#profil" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50">Profil Kami</a>
+          <a href="#produk" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50">Produk Pupuk</a>
+          <a href="#informasi" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50">Informasi Pertanian</a>
+          <a href="#galeri" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50">Galeri</a>
+          <a href="#hubungi-kami" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-emerald-50">Hubungi Kami</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden bg-emerald-950 text-white">
+      <div class="absolute inset-0">
+        <img id="hero-bg-img" src="https://lh3.googleusercontent.com/d/1PJI0eHkm9Zv9TgRzzKIwvpunFOrpe-uK=w1600" alt="Pertanian Kios Terang Tani" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-900/85 to-emerald-950/70"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-transparent to-black/20"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+            <span>Cikedung Lor, Kec. Cikedung, Kab. Indramayu</span>
+          </div>
+
+          <h2 id="hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-white mb-6">
+            SELAMAT DATANG DI KIOS TERANG TANI
+          </h2>
+
+          <p id="hero-subtitle" class="text-base sm:text-xl text-emerald-100/95 leading-relaxed mb-9 max-w-2xl font-normal">
+            Solusi Kebutuhan Pupuk Pertanian untuk Mendukung Produktivitas dan Kesejahteraan Petani.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#produk" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-sm sm:text-base shadow-xl transition-all">
+              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              <span>Lihat Produk</span>
+            </a>
+            <a href="#hubungi-kami" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-md font-bold text-sm sm:text-base transition-all">
+              <i data-lucide="phone" class="w-5 h-5 text-amber-400"></i>
+              <span>Hubungi Kami</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mt-14 pt-8 border-t border-white/15">
+            <div>
+              <div id="stat-products-count" class="text-2xl sm:text-3xl font-black text-amber-400">6+</div>
+              <div class="text-xs sm:text-sm text-emerald-200 mt-0.5">Varian Produk Pupuk</div>
+            </div>
+            <div>
+              <div id="stat-categories-count" class="text-2xl sm:text-3xl font-black text-amber-400">8</div>
+              <div class="text-xs sm:text-sm text-emerald-200 mt-0.5">Kategori Kebutuhan Tani</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <div class="text-2xl sm:text-3xl font-black text-amber-400">100%</div>
+              <div class="text-xs sm:text-sm text-emerald-200 mt-0.5">Komitmen Pelayanan Petani</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROFIL KIOS TERANG TANI -->
+    <section id="profil" class="py-16 sm:py-24 bg-white border-b border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">Tentang Usaha Kami</span>
+          <h2 id="profile-heading" class="text-2xl sm:text-4xl font-black text-emerald-950 tracking-tight">Profil KIOS TERANG TANI</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+            Mitra penyedia sarana produksi pertanian yang dekat, ramah, dan terpercaya bagi masyarakat tani di Kabupaten Indramayu.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-50/80 to-stone-50 border border-emerald-100 shadow-sm">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center">
+                  <i data-lucide="sprout" class="w-5 h-5"></i>
+                </div>
+                <h3 id="profile-card-name" class="text-xl font-bold text-emerald-950">KIOS TERANG TANI</h3>
+              </div>
+              <p id="profile-short-desc" class="text-slate-700 leading-relaxed text-sm sm:text-base whitespace-pre-line"></p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Informasi Pelayanan</h4>
+                <p id="profile-service-info" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Komitmen Kepada Petani</h4>
+                <p id="profile-commitment" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-emerald-950 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <h3 class="text-xl font-extrabold text-amber-400 mb-6 flex items-center gap-2">
+              <i data-lucide="award" class="w-6 h-6"></i>
+              <span>Visi &amp; Misi Usaha</span>
+            </h3>
+            <div class="space-y-6 relative z-10">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2">Visi Kami</div>
+                <p id="profile-vision" class="text-sm sm:text-base text-emerald-50 leading-relaxed bg-white/5 p-4 rounded-xl border border-white/10"></p>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2">Misi Kami</div>
+                <div id="profile-mission" class="text-sm text-emerald-100 leading-relaxed space-y-2 whitespace-pre-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KATALOG PRODUK PUPUK -->
+    <section id="produk" class="py-16 sm:py-24 bg-stone-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">Katalog Sarana Pertanian</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-emerald-950 tracking-tight">Katalog Produk Pupuk</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">
+            Temukan berbagai pilihan pupuk bersubsidi, non-subsidi, pupuk organik, dan sarana pendukung pertanian berkualitas.
+          </p>
+        </div>
+
+        <!-- Produk Unggulan -->
+        <div id="featured-section" class="mb-14">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg sm:text-xl font-extrabold text-emerald-950 flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
+              <span>Produk Pupuk Unggulan</span>
+            </h3>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Pilihan Utama Petani</span>
+          </div>
+          <div id="featured-products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+
+        <!-- Filter & Pencarian -->
+        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 mb-8">
+          <div class="grid md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-5 relative">
+              <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="product-search-input" type="text" oninput="renderPublicProducts()" placeholder="Cari nama pupuk, kandungan, atau jenis..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-600 text-sm outline-none" />
+            </div>
+            <div class="md:col-span-4 relative">
+              <select id="product-category-select" onchange="renderPublicProducts()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-600 text-sm bg-white outline-none"></select>
+            </div>
+            <div class="md:col-span-3 relative">
+              <select id="product-sort-select" onchange="renderPublicProducts()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-600 text-sm bg-white outline-none">
+                <option value="newest">Urutkan: Terbaru</option>
+                <option value="featured">Urutkan: Unggulan</option>
+                <option value="name-asc">Nama: A - Z</option>
+                <option value="name-desc">Nama: Z - A</option>
+              </select>
+            </div>
+          </div>
+          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pt-4 mt-4 border-t border-slate-100 pb-1"></div>
+        </div>
+
+        <!-- Grid Seluruh Produk -->
+        <div id="all-products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 6. INFORMASI DAN ARTIKEL PERTANIAN -->
+    <section id="informasi" class="py-16 sm:py-24 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">Pusat Edukasi &amp; Berita</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-emerald-950 tracking-tight">Informasi &amp; Edukasi Pertanian</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+            Tips pemupukan berimbang, informasi teknis budidaya tanaman, serta pengumuman pelayanan terbaru dari Kios Terang Tani.
+          </p>
+        </div>
+        <div id="articles-grid" class="grid md:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI FOTO DAN KEGIATAN -->
+    <section id="galeri" class="py-16 sm:py-24 bg-stone-50 border-t border-slate-200/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">Dokumentasi Visual</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-emerald-950 tracking-tight">Galeri Foto &amp; Kegiatan</h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">
+            Dokumentasi toko, stok pupuk pertanian, aktivitas pelayanan, dan kegiatan pertanian di wilayah Cikedung, Indramayu.
+          </p>
+        </div>
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 8. HUBUNGI KAMI, GOOGLE MAPS & FOOTER -->
+    <footer id="hubungi-kami" class="bg-emerald-950 text-emerald-100 pt-16 pb-8 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-emerald-800/80">
+          <!-- Kontak -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-emerald-950 flex items-center justify-center font-black">
+                  <i data-lucide="sprout" class="w-6 h-6"></i>
+                </div>
+                <h3 id="footer-store-name" class="text-2xl font-black text-white tracking-tight">KIOS TERANG TANI</h3>
+              </div>
+              <p class="text-sm text-emerald-200/90 leading-relaxed">
+                Pusat penyediaan pupuk pertanian dan sarana pendukung budidaya tanaman untuk petani di Kecamatan Cikedung dan Kabupaten Indramayu.
+              </p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-emerald-900 border border-emerald-700 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-white">Alamat Kios</div>
+                  <div id="footer-address" class="text-emerald-200 mt-0.5 leading-relaxed"></div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-emerald-900 border border-emerald-700 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-white">Jam Operasional</div>
+                  <div id="footer-hours" class="text-emerald-200 mt-0.5"></div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-emerald-900 border border-emerald-700 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-white">Telepon &amp; WhatsApp Pelayanan</div>
+                  <div id="footer-phone-container" class="mt-0.5"></div>
+                </div>
+              </div>
+
+              <div id="footer-socials" class="pt-2 flex flex-wrap items-center gap-3"></div>
+            </div>
+          </div>
+
+          <!-- Google Maps -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h4 class="text-lg font-extrabold text-white">Lokasi Toko di Google Maps</h4>
+                <p class="text-xs text-emerald-300">Cikedung Lor, Kecamatan Cikedung, Kabupaten Indramayu</p>
+              </div>
+              <a id="footer-maps-link" href="https://maps.app.goo.gl/DvYtpgA48EYsMGny5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span>Petunjuk Arah Google Maps</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+            <div class="w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-emerald-800 shadow-inner bg-emerald-900">
+              <iframe title="Peta Lokasi Kios Terang Tani" src="https://maps.google.com/maps?q=Cikedung%20Lor,%20Cikedung,%20Indramayu,%20Jawa%20Barat%2045262&t=&z=14&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-emerald-300/80">
+          <p id="footer-note" class="max-w-3xl text-center md:text-left leading-relaxed"></p>
+          <div class="font-semibold text-emerald-200 whitespace-nowrap">&copy; 2026 KIOS TERANG TANI. Hak Cipta Dilindungi.</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOMBOL MENGAMBANG WHATSAPP & SCROLL TOP -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-11 h-11 rounded-full bg-emerald-900 hover:bg-emerald-800 text-white shadow-lg border border-emerald-700 flex items-center justify-center" title="Kembali ke Atas">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+      </button>
+      <button onclick="orderViaWhatsApp(null)" class="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-2xl transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline">Tanya Stok Pupuk</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HALAMAN LOGIN ADMIN (/admin/login)
+       ======================================================================== -->
+  <div id="admin-login-view" class="hidden min-h-screen bg-gradient-to-br from-emerald-950 via-emerald-900 to-stone-900 flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-emerald-800/30">
+      <div class="bg-emerald-950 p-8 text-center text-white">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-emerald-950 flex items-center justify-center mx-auto mb-4 shadow-lg">
+          <i data-lucide="lock" class="w-7 h-7"></i>
+        </div>
+        <h2 class="text-2xl font-black tracking-tight">KIOS TERANG TANI</h2>
+        <p class="text-xs text-emerald-300 mt-1 uppercase tracking-widest font-bold">Portal Pengelolaan CMS Admin (/admin/login)</p>
+      </div>
+
+      <div class="p-8">
+        <!-- Form Login -->
+        <form id="login-form" onsubmit="handleAdminLogin(event)" class="space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Administrator</label>
+            <input id="login-email" type="email" required value="admin@kiosterangtani.id" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-700 text-sm outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Kata Sandi</label>
+              <button type="button" onclick="toggleResetBox(true)" class="text-xs font-bold text-emerald-700 hover:underline">Lupa Password?</button>
+            </div>
+            <input id="login-password" type="password" required value="admin123" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-700 text-sm outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg transition-all">
+            Masuk ke Dashboard Admin
+          </button>
+        </form>
+
+        <!-- Form Reset Password -->
+        <form id="reset-form" onsubmit="handleAdminResetPassword(event)" class="hidden space-y-4">
+          <p class="text-xs text-slate-600">Masukkan email admin terdaftar dan kata sandi baru Anda untuk melakukan reset akses.</p>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Terdaftar</label>
+            <input id="reset-email" type="email" required value="admin@kiosterangtani.id" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kata Sandi Baru (Min. 6 Karakter)</label>
+            <input id="reset-new-password" type="password" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-sm">Simpan Kata Sandi Baru</button>
+          <button type="button" onclick="toggleResetBox(false)" class="w-full text-center text-xs font-bold text-slate-500">Batal &amp; Kembali Login</button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+          <button onclick="showPublicView()" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-emerald-800">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Kembali ke Halaman Utama Website</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DASHBOARD CMS ADMIN (/admin/dashboard)
+       ======================================================================== -->
+  <div id="admin-dashboard-view" class="hidden min-h-screen bg-slate-100 flex flex-col lg:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-72 bg-emerald-950 text-white flex flex-col shrink-0">
+      <div class="p-6 border-b border-emerald-800/80 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500 text-emerald-950 flex items-center justify-center font-black">
+          <i data-lucide="sprout" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="font-black text-base tracking-tight leading-none">CMS ADMIN</div>
+          <div class="text-[11px] text-amber-400 font-semibold mt-1">KIOS TERANG TANI</div>
+        </div>
+      </div>
+
+      <div id="admin-nav-tabs" class="p-4 flex-1 space-y-1">
+        <button onclick="switchAdminTab('overview')" data-tab="overview" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-amber-500 text-emerald-950">A. Dashboard Utama</button>
+        <button onclick="switchAdminTab('products')" data-tab="products" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900">B. Manajemen Produk</button>
+        <button onclick="switchAdminTab('articles')" data-tab="articles" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900">C. Manajemen Artikel</button>
+        <button onclick="switchAdminTab('galleries')" data-tab="galleries" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900">D. Manajemen Galeri</button>
+        <button onclick="switchAdminTab('profile')" data-tab="profile" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900">E. Pengaturan Profil Toko</button>
+        <button onclick="switchAdminTab('contact')" data-tab="contact" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900">F. Pengaturan Kontak</button>
+        <button onclick="switchAdminTab('website')" data-tab="website" class="admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900">G. Pengaturan Website</button>
+      </div>
+
+      <div class="p-4 border-t border-emerald-800/80 space-y-2">
+        <button onclick="showPublicView()" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold">Lihat Website Publik</button>
+        <button onclick="logoutAdmin()" class="w-full py-2.5 rounded-xl bg-red-900/70 hover:bg-red-800 text-red-100 text-xs font-bold">Keluar (Logout)</button>
+      </div>
+    </aside>
+
+    <!-- Konten CMS -->
+    <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-8">
+      <!-- TAB A: OVERVIEW -->
+      <div id="tab-overview" class="admin-tab-content space-y-6">
+        <h2 class="text-2xl font-black text-slate-900">Ringkasan Dashboard CMS</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div id="cms-stat-products" class="text-2xl font-black text-emerald-800">0</div>
+            <div class="text-xs font-semibold text-slate-500">Total Produk Pupuk</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div id="cms-stat-articles" class="text-2xl font-black text-amber-600">0</div>
+            <div class="text-xs font-semibold text-slate-500">Total Artikel Edukasi</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div id="cms-stat-categories" class="text-2xl font-black text-teal-700">0</div>
+            <div class="text-xs font-semibold text-slate-500">Total Kategori</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div id="cms-stat-galleries" class="text-2xl font-black text-green-700">0</div>
+            <div class="text-xs font-semibold text-slate-500">Total Foto Galeri</div>
+          </div>
+        </div>
+        <div class="bg-emerald-900 text-white p-6 rounded-2xl">
+          <h3 class="font-bold text-amber-400 mb-1">Penyimpanan Otomatis Aktif</h3>
+          <p class="text-xs sm:text-sm text-emerald-100">Seluruh perubahan produk, foto yang diunggah dari HP/komputer, artikel, kontak, dan profil otomatis tersimpan dan langsung tampil di halaman website publik.</p>
+        </div>
+      </div>
+
+      <!-- TAB B: MANAJEMEN PRODUK -->
+      <div id="tab-products" class="admin-tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-extrabold text-slate-900 mb-4">Kelola Kategori Pupuk</h3>
+          <form onsubmit="addCategory(event)" class="flex gap-3 mb-4">
+            <input id="new-cat-name" type="text" placeholder="Nama kategori baru..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">Tambah Kategori</button>
+          </form>
+          <div id="cms-category-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 id="prod-form-title" class="font-extrabold text-slate-900 mb-4">Tambah Produk Pupuk Baru</h3>
+          <form onsubmit="saveProduct(event)" class="grid md:grid-cols-2 gap-4">
+            <input type="hidden" id="edit-prod-id" />
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Pupuk *</label>
+              <input id="prod-name" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kategori</label>
+              <select id="prod-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kemasan</label>
+              <input id="prod-packaging" type="text" value="Karung 50 Kg" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Harga (Opsional)</label>
+              <input id="prod-price" type="text" placeholder="Contoh: Rp 235.000" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Status Ketersediaan</label>
+              <select id="prod-status" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Stok Terbatas">Stok Terbatas</option>
+                <option value="Stok Habis">Stok Habis</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Upload Foto Produk (Dari HP/Komputer)</label>
+              <input id="prod-file" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" onchange="previewUploadFile(this, 'prod-img-data')" class="w-full text-xs border border-slate-200 rounded-xl p-2" />
+              <input type="hidden" id="prod-img-data" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Deskripsi Produk</label>
+              <textarea id="prod-desc" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+            <div class="md:col-span-2 flex items-center justify-between">
+              <label class="inline-flex items-center gap-2 text-sm font-bold">
+                <input id="prod-featured" type="checkbox" class="w-4 h-4 accent-emerald-700" />
+                <span>Tandai Produk Unggulan</span>
+              </label>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-sm">Simpan Produk</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-extrabold text-slate-900 mb-4">Daftar Produk</h3>
+          <div id="cms-product-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB C: MANAJEMEN ARTIKEL -->
+      <div id="tab-articles" class="admin-tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-extrabold text-slate-900 mb-4">Tulis Artikel / Edukasi Pertanian</h3>
+          <form onsubmit="saveArticle(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Judul Artikel *</label>
+                <input id="art-title" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kategori</label>
+                <select id="art-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                  <option value="Tips Pemupukan">Tips Pemupukan</option>
+                  <option value="Edukasi Pertanian">Edukasi Pertanian</option>
+                  <option value="Informasi Pupuk">Informasi Pupuk</option>
+                  <option value="Pengumuman Toko">Pengumuman Toko</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Upload Foto Sampul</label>
+                <input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" onchange="previewUploadFile(this, 'art-img-data')" class="w-full text-xs border border-slate-200 rounded-xl p-2" />
+                <input type="hidden" id="art-img-data" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Status</label>
+                <select id="art-status" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                  <option value="published">Terbitkan (Publik)</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Isi Artikel *</label>
+              <textarea id="art-content" rows="5" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-sm">Simpan Artikel</button>
+          </form>
+        </div>
+        <div id="cms-article-list" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3"></div>
+      </div>
+
+      <!-- TAB D: MANAJEMEN GALERI -->
+      <div id="tab-galleries" class="admin-tab-content hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="font-extrabold text-slate-900 mb-4">Upload Foto Galeri (Mendukung Banyak Foto Sekaligus)</h3>
+          <form onsubmit="saveGalleryPhotos(event)" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Keterangan Foto</label>
+                <input id="gal-title" type="text" placeholder="Contoh: Stok Pupuk Musim Tanam" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kategori</label>
+                <select id="gal-category" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                  <option value="Foto Toko">Foto Toko</option>
+                  <option value="Produk Pupuk">Produk Pupuk</option>
+                  <option value="Aktivitas Pelayanan">Aktivitas Pelayanan</option>
+                  <option value="Kegiatan Pertanian">Kegiatan Pertanian</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pilih File Foto dari Komputer/HP *</label>
+              <input id="gal-files" type="file" multiple accept="image/jpeg,image/jpg,image/png,image/webp" required class="w-full text-xs border border-slate-200 rounded-xl p-3 bg-emerald-50/40" />
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-sm">Unggah ke Galeri</button>
+          </form>
+        </div>
+        <div id="cms-gallery-list" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- TAB E: PENGATURAN PROFIL TOKO -->
+      <div id="tab-profile" class="admin-tab-content hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-extrabold text-slate-900">Pengaturan Profil Toko &amp; Foto Utama Beranda</h3>
+        <form onsubmit="saveStoreProfileForm(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ganti Foto Utama Beranda (Hero Banner)</label>
+            <input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" onchange="previewUploadFile(this, 'set-hero-img')" class="w-full text-xs border border-slate-200 rounded-xl p-2" />
+            <input type="hidden" id="set-hero-img" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Usaha</label>
+            <input id="set-store-name" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Deskripsi Singkat Usaha</label>
+            <textarea id="set-short-desc" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Informasi Pelayanan</label>
+              <textarea id="set-service-info" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Komitmen kepada Petani</label>
+              <textarea id="set-commitment" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Visi Usaha</label>
+              <textarea id="set-vision" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Misi Usaha</label>
+              <textarea id="set-mission" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-sm">Simpan Profil Toko</button>
+        </form>
+      </div>
+
+      <!-- TAB F: PENGATURAN KONTAK -->
+      <div id="tab-contact" class="admin-tab-content hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-extrabold text-slate-900">Pengaturan Kontak, WhatsApp &amp; Media Sosial</h3>
+        <form onsubmit="saveContactForm(event)" class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nomor Telepon</label>
+            <input id="set-phone" type="text" placeholder="Kosongkan jika belum ada" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nomor WhatsApp</label>
+            <input id="set-wa" type="text" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Alamat Lengkap</label>
+            <input id="set-address" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Jam Operasional</label>
+            <input id="set-hours" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Link Google Maps</label>
+            <input id="set-maps" type="url" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Akun Facebook</label>
+            <input id="set-fb-name" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Link Profil Facebook</label>
+            <input id="set-fb-url" type="url" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Akun Instagram</label>
+            <input id="set-ig-name" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Link Profil Instagram</label>
+            <input id="set-ig-url" type="url" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-sm">Simpan Pengaturan Kontak</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB G: PENGATURAN WEBSITE -->
+      <div id="tab-website" class="admin-tab-content hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-extrabold text-slate-900">Pengaturan Judul, Banner &amp; Tampilan Website</h3>
+        <form onsubmit="saveWebsiteForm(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Judul Utama Hero</label>
+            <input id="set-hero-title" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Slogan Hero</label>
+            <input id="set-hero-subtitle" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Teks Banner Pengumuman Atas</label>
+            <input id="set-promo-text" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-sm">Simpan Pengaturan Website</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="relative h-64 bg-emerald-50">
+        <img id="modal-prod-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center">&times;</button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <span id="modal-prod-cat" class="px-3 py-1 rounded-full bg-emerald-900 text-amber-300 text-xs font-bold"></span>
+        <h3 id="modal-prod-name" class="text-2xl font-black text-emerald-950 mt-3"></h3>
+        <p id="modal-prod-pack" class="text-sm text-slate-500 mt-1"></p>
+        <p id="modal-prod-desc" class="text-sm text-slate-700 leading-relaxed mt-4 bg-stone-50 p-4 rounded-2xl border border-slate-200"></p>
+        <div class="mt-6 flex gap-3">
+          <button id="modal-prod-wa-btn" class="flex-1 py-3.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm">Pesan / Tanya via WhatsApp</button>
+          <button onclick="closeProductModal()" class="px-6 py-3.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ARTIKEL -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-10 relative">
+      <button onclick="closeArticleModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold">&times;</button>
+      <span id="modal-art-meta" class="text-xs font-bold text-emerald-700 uppercase"></span>
+      <h3 id="modal-art-title" class="text-2xl sm:text-3xl font-black text-emerald-950 mt-2 mb-6"></h3>
+      <div id="modal-art-content" class="text-slate-700 leading-relaxed whitespace-pre-line text-sm sm:text-base"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================================
+    // STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // ==========================================================================
+    const STORAGE_KEY = 'kios_terang_tani_cms_v1';
+
+    const makeIllustration = (title, badge, c1, c2) => {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="#f0fdf4"/>
+        <rect x="185" y="75" width="230" height="300" rx="26" fill="${c1}"/>
+        <rect x="210" y="135" width="180" height="175" rx="14" fill="#ffffff"/>
+        <rect x="225" y="150" width="150" height="28" rx="6" fill="${c2}"/>
+        <text x="300" y="169" font-family="sans-serif" font-size="12" font-weight="bold" fill="#052e16" text-anchor="middle">${badge}</text>
+        <text x="300" y="218" font-family="sans-serif" font-size="20" font-weight="bold" fill="#064e3b" text-anchor="middle">${title}</text>
+        <text x="300" y="275" font-family="sans-serif" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">KIOS TERANG TANI</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    };
+
+    const HERO_FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#064e3b"/><path d="M0 540 Q 420 410 880 520 T 1600 470 L 1600 900 L 0 900 Z" fill="#14532d"/></svg>`);
+
+    const DEFAULT_STATE = {
+      adminAuth: { email: 'admin@kiosterangtani.id', password: 'admin123', loggedIn: false },
+      profile: {
+        storeName: 'KIOS TERANG TANI',
+        shortDescription: 'Kios Terang Tani adalah usaha penyedia sarana produksi pertanian yang berlokasi di Cikedung Lor, Kecamatan Cikedung, Kabupaten Indramayu. Kami hadir mendampingi petani dalam memenuhi kebutuhan pupuk pertanian yang berkualitas, terpercaya, dan mudah diakses.',
+        serviceInfo: 'Kami melayani penyediaan berbagai jenis pupuk pertanian baik pupuk bersubsidi (sesuai ketentuan dan alokasi yang berlaku bagi petani terdaftar) maupun pupuk non-subsidi, pupuk organik, serta konsultasi dasar pemupukan berimbang.',
+        commitment: 'Berkomitmen memberikan pelayanan yang jujur, transparan, tepat waktu, serta menjaga ketersediaan stok pupuk di setiap musim tanam demi membantu petani meningkatkan produktivitas lahan.',
+        vision: 'Menjadi kios sarana produksi pertanian yang paling terpercaya, modern, dan menjadi mitra utama petani di wilayah Cikedung dan Kabupaten Indramayu dalam mewujudkan pertanian yang maju dan berkelanjutan.',
+        mission: '1. Menyediakan produk pupuk pertanian yang terjamin keaslian dan kualitasnya.\n2. Memberikan pelayanan yang ramah, cepat, dan transparan kepada seluruh petani.\n3. Mendukung penyaluran pupuk secara tepat sasaran sesuai ketentuan yang berlaku.',
+        heroImage: 'https://lh3.googleusercontent.com/d/1PJI0eHkm9Zv9TgRzzKIwvpunFOrpe-uK=w1600'
+      },
+      contact: {
+        phone: '',
+        whatsapp: '',
+        address: 'Cikedung Lor, Kecamatan Cikedung, Kabupaten Indramayu, Jawa Barat 45262',
+        operationalHours: 'Senin - Sabtu: 07.30 - 17.00 WIB | Minggu: 08.00 - 14.00 WIB',
+        mapsUrl: 'https://maps.app.goo.gl/DvYtpgA48EYsMGny5',
+        facebookName: 'Kios Terang Tani Indramayu',
+        facebookUrl: '',
+        instagramName: '@kiosterangtani',
+        instagramUrl: ''
+      },
+      website: {
+        heroTitle: 'SELAMAT DATANG DI KIOS TERANG TANI',
+        heroSubtitle: 'Solusi Kebutuhan Pupuk Pertanian untuk Mendukung Produktivitas dan Kesejahteraan Petani.',
+        promoBannerText: 'Musim Tanam Tiba! Dapatkan informasi ketersediaan pupuk Urea, NPK, Organik, dan sarana pertanian lengkap di Kios Terang Tani Cikedung Lor.',
+        footerNote: 'Logo Kementerian Pertanian RI dan Pupuk Indonesia ditampilkan sebagai identitas visual ekosistem pertanian nasional. Website ini dikelola secara independen oleh Kios Terang Tani sebagai media informasi dan katalog usaha.'
+      },
+      categories: [
+        { id: 'cat-1', name: 'Pupuk Subsidi' },
+        { id: 'cat-2', name: 'Pupuk Non-Subsidi' },
+        { id: 'cat-3', name: 'Pupuk Organik' },
+        { id: 'cat-4', name: 'Pupuk NPK' },
+        { id: 'cat-5', name: 'Pupuk Urea' },
+        { id: 'cat-6', name: 'Pupuk SP-36' },
+        { id: 'cat-7', name: 'Pupuk ZA' },
+        { id: 'cat-8', name: 'Produk Pertanian Lainnya' }
+      ],
+      products: [
+        {
+          id: 'prod-1',
+          name: 'Pupuk Urea Bersubsidi 50 Kg',
+          categoryId: 'cat-1',
+          description: 'Pupuk Urea bersubsidi dengan kadar Nitrogen 46% yang mudah larut dalam air dan cepat diserap tanaman padi maupun palawija sesuai ketentuan e-RDKK.',
+          packaging: 'Karung 50 Kg',
+          price: 'Sesuai HET Pemerintah',
+          status: 'Tersedia',
+          featured: true,
+          image: makeIllustration('UREA SUBSIDI', 'PUPUK BERSUBSIDI', '#15803d', '#facc15')
+        },
+        {
+          id: 'prod-2',
+          name: 'NPK Phonska Plus Non-Subsidi 25 Kg',
+          categoryId: 'cat-4',
+          description: 'Pupuk majemuk NPK 15-15-15 diperkaya unsur hara mikro Seng (Zn) dan Sulfur (S) untuk meningkatkan bobot gabah dan memperkuat batang tanaman.',
+          packaging: 'Karung 25 Kg',
+          price: 'Rp 235.000',
+          status: 'Tersedia',
+          featured: true,
+          image: makeIllustration('NPK PHONSKA+', 'NON-SUBSIDI', '#166534', '#eab308')
+        },
+        {
+          id: 'prod-3',
+          name: 'Pupuk Organik Petroganik Granul 40 Kg',
+          categoryId: 'cat-3',
+          description: 'Pupuk organik granul untuk menggemburkan tanah sawah dan mengoptimalkan penyerapan pupuk kimia.',
+          packaging: 'Karung 40 Kg',
+          price: 'Rp 45.000',
+          status: 'Tersedia',
+          featured: true,
+          image: makeIllustration('PETROGANIK', 'ORGANIK GRANUL', '#14532d', '#86efac')
+        },
+        {
+          id: 'prod-4',
+          name: 'Pupuk SP-36 Non-Subsidi 50 Kg',
+          categoryId: 'cat-6',
+          description: 'Sumber unsur Fosfat (P2O5 36%) untuk merangsang pertumbuhan akar dan memperbanyak anakan produktif padi.',
+          packaging: 'Karung 50 Kg',
+          price: 'Rp 340.000',
+          status: 'Tersedia',
+          featured: false,
+          image: makeIllustration('PUPUK SP-36', 'SUMBER FOSFAT', '#065f46', '#fde047')
+        }
+      ],
+      articles: [
+        {
+          id: 'art-1',
+          title: 'Panduan Pemupukan Berimbang Tanaman Padi Sawah di Wilayah Indramayu',
+          category: 'Tips Pemupukan',
+          publishedAt: '2026-12-08',
+          status: 'published',
+          coverImage: makeIllustration('PEMUPUKAN PADI', 'EDUKASI TANI', '#14532d', '#facc15'),
+          content: 'Pemupukan berimbang merupakan kunci utama dalam meningkatkan produktivitas gabah kering panen (GKP) sekaligus menjaga kesuburan tanah sawah di wilayah Cikedung.\n\n1. Pemupukan Dasar (0 - 7 HST): Gunakan pupuk organik sebelum tanam dan sumber Fosfat pada umur 7 HST.\n2. Pemupukan Susulan I (21 - 25 HST): Aplikasikan Urea sesuai kebutuhan vegetatif.\n3. Pemupukan Susulan II (35 - 40 HST): Kombinasi NPK dan Urea menjelang fase primordia.'
+        },
+        {
+          id: 'art-2',
+          title: 'Manfaat Kombinasi Pupuk Organik dan Anorganik untuk Tanah Sawah',
+          category: 'Edukasi Pertanian',
+          publishedAt: '2026-12-04',
+          status: 'published',
+          coverImage: makeIllustration('TANAH SUBUR', 'PUPUK ORGANIK', '#15803d', '#86efac'),
+          content: 'Menambahkan pupuk organik granul saat pengolahan lahan membantu menggemburkan tanah sawah dan meningkatkan efisiensi penyerapan pupuk Urea maupun NPK.'
+        }
+      ],
+      galleries: [
+        { id: 'gal-1', title: 'Tampak Depan & Area Pelayanan Kios Terang Tani', category: 'Foto Toko', image: makeIllustration('KIOS TERANG TANI', 'CIKEDUNG LOR', '#14532d', '#facc15') },
+        { id: 'gal-2', title: 'Ketersediaan Stok Pupuk Bersubsidi & Non-Subsidi', category: 'Produk Pupuk', image: makeIllustration('STOK PUPUK', 'GUDANG PENYIMPANAN', '#166534', '#fde047') },
+        { id: 'gal-3', title: 'Pelayanan & Konsultasi Pemupukan Bersama Petani', category: 'Aktivitas Pelayanan', image: makeIllustration('SAHABAT PETANI', 'PELAYANAN PRIMA', '#15803d', '#86efac') },
+        { id: 'gal-4', title: 'Hamparan Sawah Produktif Wilayah Cikedung Indramayu', category: 'Kegiatan Pertanian', image: makeIllustration('PANEN MELIMPAH', 'PERTANIAN MAJU', '#065f46', '#facc15') }
+      ]
+    };
+
+    let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_STATE;
+    let activeCategoryFilter = 'all';
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      document.getElementById('toast-message').textContent = msg;
+      container.classList.remove('hidden');
+      setTimeout(() => container.classList.add('hidden'), 3500);
+    }
+
+    // ==========================================================================
+    // KOMPRESI & UPLOAD GAMBAR DARI PERANGKAT (TANPA URL)
+    // ==========================================================================
+    function compressImage(file, maxWidth = 900) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/webp', 0.78));
+          };
+          img.onerror = reject;
+        };
+      });
+    }
+
+    async function previewUploadFile(input, hiddenInputId) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const dataUrl = await compressImage(file, 1000);
+      document.getElementById(hiddenInputId).value = dataUrl;
+      showToast('Foto berhasil diunggah dan dikompresi.');
+    }
+
+    // ==========================================================================
+    // RENDER HALAMAN PUBLIK
+    // ==========================================================================
+    function renderAll() {
+      // Header & Hero
+      document.getElementById('header-store-name').textContent = appState.profile.storeName;
+      document.getElementById('promo-banner-text').textContent = appState.website.promoBannerText;
+      document.getElementById('hero-title').textContent = appState.website.heroTitle;
+      document.getElementById('hero-subtitle').textContent = appState.website.heroSubtitle;
+
+      const heroImg = document.getElementById('hero-bg-img');
+      heroImg.src = appState.profile.heroImage || HERO_FALLBACK_SVG;
+      heroImg.onerror = () => { heroImg.src = HERO_FALLBACK_SVG; };
+
+      // Statistik
+      document.getElementById('stat-products-count').textContent = appState.products.length + '+';
+      document.getElementById('stat-categories-count').textContent = appState.categories.length;
+
+      // Profil
+      document.getElementById('profile-heading').textContent = 'Profil ' + appState.profile.storeName;
+      document.getElementById('profile-card-name').textContent = appState.profile.storeName;
+      document.getElementById('profile-short-desc').textContent = appState.profile.shortDescription;
+      document.getElementById('profile-service-info').textContent = appState.profile.serviceInfo;
+      document.getElementById('profile-commitment').textContent = appState.profile.commitment;
+      document.getElementById('profile-vision').textContent = '"' + appState.profile.vision + '"';
+      document.getElementById('profile-mission').textContent = appState.profile.mission;
+
+      // Filter Kategori & Produk
+      const catSelect = document.getElementById('product-category-select');
+      catSelect.innerHTML = `<option value="all">Semua Kategori Pupuk (${appState.products.length})</option>` +
+        appState.categories.map(c => `<option value="${c.id}" ${activeCategoryFilter === c.id ? 'selected' : ''}>${c.name}</option>`).join('');
+
+      document.getElementById('category-pills').innerHTML =
+        `<button onclick="setCatFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${activeCategoryFilter === 'all' ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-600'}">Semua Produk</button>` +
+        appState.categories.map(c => `<button onclick="setCatFilter('${c.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${activeCategoryFilter === c.id ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-600'}">${c.name}</button>`).join('');
+
+      renderPublicProducts();
+
+      // Artikel
+      const pubArticles = appState.articles.filter(a => a.status === 'published');
+      document.getElementById('articles-grid').innerHTML = pubArticles.map(art => `
+        <article class="bg-stone-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col">
+          <div class="relative h-48 bg-emerald-900">
+            <img src="${art.coverImage}" alt="${art.title}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-950/85 text-amber-300 text-xs font-bold">${art.category}</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="text-xs text-slate-500 mb-2">${art.publishedAt}</div>
+            <h3 class="text-lg font-extrabold text-slate-900 line-clamp-2 mb-3">${art.title}</h3>
+            <p class="text-sm text-slate-600 line-clamp-3 mb-5 flex-1">${art.content}</p>
+            <button onclick="openArticleModal('${art.id}')" class="text-sm font-bold text-emerald-800 hover:underline text-left">Baca Selengkapnya &rarr;</button>
+          </div>
+        </article>
+      `).join('');
+
+      // Galeri
+      document.getElementById('gallery-grid').innerHTML = appState.galleries.map(g => `
+        <div class="group relative rounded-2xl overflow-hidden bg-emerald-950 aspect-[4/3] shadow-md">
+          <img src="${g.image}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-4 text-white">
+            <span class="text-[11px] font-bold uppercase text-amber-400">${g.category}</span>
+            <h4 class="text-sm font-bold mt-0.5 line-clamp-2">${g.title}</h4>
+          </div>
+        </div>
+      `).join('');
+
+      // Footer & Kontak
+      document.getElementById('footer-store-name').textContent = appState.profile.storeName;
+      document.getElementById('footer-address').textContent = appState.contact.address;
+      document.getElementById('footer-hours').textContent = appState.contact.operationalHours;
+      document.getElementById('footer-maps-link').href = appState.contact.mapsUrl || 'https://maps.app.goo.gl/DvYtpgA48EYsMGny5';
+      document.getElementById('footer-note').textContent = appState.website.footerNote;
+
+      const phoneCont = document.getElementById('footer-phone-container');
+      if (appState.contact.phone || appState.contact.whatsapp) {
+        phoneCont.innerHTML = `
+          ${appState.contact.phone ? `<div class="text-emerald-200">Telepon: ${appState.contact.phone}</div>` : ''}
+          ${appState.contact.whatsapp ? `<div class="text-emerald-200">WhatsApp: ${appState.contact.whatsapp}</div>` : ''}
+        `;
+      } else {
+        phoneCont.innerHTML = `<div class="text-emerald-300/80 italic">Nomor telepon/WhatsApp dapat diatur melalui Dashboard Admin.</div>`;
+      }
+
+      document.getElementById('footer-socials').innerHTML = `
+        <a ${appState.contact.facebookUrl ? `href="${appState.contact.facebookUrl}" target="_blank"` : ''} class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-900 border border-emerald-700 text-xs font-semibold text-white">
+          <span>Facebook: ${appState.contact.facebookName || 'Kios Terang Tani'}</span>
+        </a>
+        <a ${appState.contact.instagramUrl ? `href="${appState.contact.instagramUrl}" target="_blank"` : ''} class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-900 border border-emerald-700 text-xs font-semibold text-white">
+          <span>Instagram: ${appState.contact.instagramName || '@kiosterangtani'}</span>
+        </a>
+      `;
+
+      // Update Nav Admin Button
+      document.getElementById('nav-admin-btn-text').textContent = appState.adminAuth.loggedIn ? 'Dashboard Admin' : 'Login Admin';
+
+      renderCmsDashboard();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setCatFilter(catId) {
+      activeCategoryFilter = catId;
+      document.getElementById('product-category-select').value = catId;
+      renderAll();
+    }
+
+    function renderPublicProducts() {
+      const q = (document.getElementById('product-search-input').value || '').toLowerCase();
+      const selCat = document.getElementById('product-category-select').value || activeCategoryFilter;
+      const sort = document.getElementById('product-sort-select').value;
+
+      const getCatName = (id) => (appState.categories.find(c => c.id === id)?.name || 'Pupuk');
+
+      const featured = appState.products.filter(p => p.featured).slice(0, 4);
+      document.getElementById('featured-products-grid').innerHTML = featured.map(p => createProductCardHtml(p, getCatName(p.categoryId))).join('');
+
+      let list = appState.products.filter(p => {
+        const matchCat = selCat === 'all' || p.categoryId === selCat;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+      if (sort === 'name-desc') list.sort((a, b) => b.name.localeCompare(a.name));
+      if (sort === 'featured') list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+      document.getElementById('all-products-grid').innerHTML = list.map(p => createProductCardHtml(p, getCatName(p.categoryId))).join('');
+    }
+
+    function createProductCardHtml(p, catName) {
+      return `
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+          <div class="relative h-48 bg-emerald-50">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-950/85 text-amber-300 text-[11px] font-bold">${catName}</span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-800">${p.status}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-base font-extrabold text-slate-900 line-clamp-2">${p.name}</h3>
+            <div class="text-xs text-slate-500 mt-1">Kemasan: <strong>${p.packaging}</strong></div>
+            <p class="text-xs text-slate-600 line-clamp-2 mt-2.5 flex-1">${p.description}</p>
+            ${p.price ? `<div class="mt-3 pt-2 border-t border-slate-100 flex justify-between text-xs"><span class="text-slate-400">Harga</span><strong class="text-emerald-900">${p.price}</strong></div>` : ''}
+            <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-100">
+              <button onclick="openProductModal('${p.id}')" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-800 font-bold text-xs">Detail Produk</button>
+              <button onclick="orderViaWhatsApp('${p.id}')" class="px-3 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-xs">Pesan WA</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function orderViaWhatsApp(prodId) {
+      const raw = (appState.contact.whatsapp || appState.contact.phone || '').replace(/[^0-9]/g, '');
+      if (!raw) {
+        showToast('Nomor WhatsApp belum diatur oleh Admin. Silakan hubungi kami melalui lokasi kios.');
+        document.getElementById('hubungi-kami').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const wa = raw.startsWith('0') ? '62' + raw.slice(1) : raw;
+      const prod = prodId ? appState.products.find(p => p.id === prodId) : null;
+      const msg = prod ? `Halo ${appState.profile.storeName}, saya ingin memesan / menanyakan stok ${prod.name} (${prod.packaging}).` : `Halo ${appState.profile.storeName}, saya ingin bertanya ketersediaan pupuk.`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openProductModal(id) {
+      const p = appState.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-prod-img').src = p.image;
+      document.getElementById('modal-prod-cat').textContent = appState.categories.find(c => c.id === p.categoryId)?.name || 'Pupuk';
+      document.getElementById('modal-prod-name').textContent = p.name;
+      document.getElementById('modal-prod-pack').textContent = `Kemasan: ${p.packaging} ${p.price ? '• ' + p.price : ''}`;
+      document.getElementById('modal-prod-desc').textContent = p.description;
+      document.getElementById('modal-prod-wa-btn').onclick = () => orderViaWhatsApp(p.id);
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+    function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+    function openArticleModal(id) {
+      const a = appState.articles.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('modal-art-meta').textContent = `${a.category} • ${a.publishedAt}`;
+      document.getElementById('modal-art-title').textContent = a.title;
+      document.getElementById('modal-art-content').textContent = a.content;
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+    function closeArticleModal() { document.getElementById('article-modal').classList.add('hidden'); }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // ==========================================================================
+    // NAVIGASI ADMIN & AUTHENTICATION
+    // ==========================================================================
+    function openAdminRoute() {
+      document.getElementById('public-app').classList.add('hidden');
+      if (appState.adminAuth.loggedIn) {
+        document.getElementById('admin-login-view').classList.add('hidden');
+        document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      } else {
+        document.getElementById('admin-login-view').classList.remove('hidden');
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+      }
+    }
+
+    function showPublicView() {
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.add('hidden');
+      document.getElementById('public-app').classList.remove('hidden');
+      renderAll();
+    }
+
+    function toggleResetBox(showReset) {
+      document.getElementById('login-form').classList.toggle('hidden', showReset);
+      document.getElementById('reset-form').classList.toggle('hidden', !showReset);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+      if (email.toLowerCase() === appState.adminAuth.email.toLowerCase() && pass === appState.adminAuth.password) {
+        appState.adminAuth.loggedIn = true;
+        persistState();
+        openAdminRoute();
+        showToast('Login Admin berhasil!');
+      } else {
+        showToast('Email atau kata sandi tidak sesuai.');
+      }
+    }
+
+    function handleAdminResetPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById('reset-email').value.trim();
+      const newPass = document.getElementById('reset-new-password').value;
+      if (email.toLowerCase() !== appState.adminAuth.email.toLowerCase()) {
+        showToast('Email admin tidak terdaftar.');
+        return;
+      }
+      if (newPass.length < 6) {
+        showToast('Kata sandi baru minimal 6 karakter.');
+        return;
+      }
+      appState.adminAuth.password = newPass;
+      persistState();
+      toggleResetBox(false);
+      showToast('Kata sandi berhasil diperbarui! Silakan login.');
+    }
+
+    function logoutAdmin() {
+      appState.adminAuth.loggedIn = false;
+      persistState();
+      showPublicView();
+      showToast('Anda telah keluar dari sesi Admin.');
+    }
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-extrabold bg-amber-500 text-emerald-950';
+        } else {
+          btn.className = 'admin-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-emerald-900';
+        }
+      });
+    }
+
+    // ==========================================================================
+    // CMS CRUD OPERATIONS
+    // ==========================================================================
+    function renderCmsDashboard() {
+      document.getElementById('cms-stat-products').textContent = appState.products.length;
+      document.getElementById('cms-stat-articles').textContent = appState.articles.length;
+      document.getElementById('cms-stat-categories').textContent = appState.categories.length;
+      document.getElementById('cms-stat-galleries').textContent = appState.galleries.length;
+
+      // Kategori
+      document.getElementById('cms-category-list').innerHTML = appState.categories.map(c => `
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+          ${c.name}
+          <button onclick="deleteCategory('${c.id}')" class="text-red-600 font-black">&times;</button>
+        </span>
+      `).join('');
+
+      document.getElementById('prod-category').innerHTML = appState.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+      // Daftar Produk CMS
+      document.getElementById('cms-product-list').innerHTML = appState.products.map(p => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-3">
+            <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover" />
+            <div>
+              <div class="font-bold text-sm text-slate-900">${p.name}</div>
+              <div class="text-xs text-slate-500">${p.packaging} • ${p.status}</div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="editProductForm('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Edit</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-800 text-xs font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Daftar Artikel CMS
+      document.getElementById('cms-article-list').innerHTML = appState.articles.map(a => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div>
+            <div class="font-bold text-sm text-slate-900">${a.title}</div>
+            <div class="text-xs text-slate-500">${a.category} • Status: ${a.status}</div>
+          </div>
+          <button onclick="deleteArticle('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-800 text-xs font-bold">Hapus</button>
+        </div>
+      `).join('');
+
+      // Daftar Galeri CMS
+      document.getElementById('cms-gallery-list').innerHTML = appState.galleries.map(g => `
+        <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <img src="${g.image}" class="w-full h-28 object-cover" />
+          <div class="p-2 text-xs font-bold truncate">${g.title}</div>
+          <button onclick="deleteGallery('${g.id}')" class="w-full py-1.5 bg-red-50 text-red-700 text-xs font-bold">Hapus Foto</button>
+        </div>
+      `).join('');
+
+      // Isi form pengaturan
+      document.getElementById('set-store-name').value = appState.profile.storeName;
+      document.getElementById('set-short-desc').value = appState.profile.shortDescription;
+      document.getElementById('set-service-info').value = appState.profile.serviceInfo;
+      document.getElementById('set-commitment').value = appState.profile.commitment;
+      document.getElementById('set-vision').value = appState.profile.vision;
+      document.getElementById('set-mission').value = appState.profile.mission;
+
+      document.getElementById('set-phone').value = appState.contact.phone;
+      document.getElementById('set-wa').value = appState.contact.whatsapp;
+      document.getElementById('set-address').value = appState.contact.address;
+      document.getElementById('set-hours').value = appState.contact.operationalHours;
+      document.getElementById('set-maps').value = appState.contact.mapsUrl;
+      document.getElementById('set-fb-name').value = appState.contact.facebookName;
+      document.getElementById('set-fb-url').value = appState.contact.facebookUrl;
+      document.getElementById('set-ig-name').value = appState.contact.instagramName;
+      document.getElementById('set-ig-url').value = appState.contact.instagramUrl;
+
+      document.getElementById('set-hero-title').value = appState.website.heroTitle;
+      document.getElementById('set-hero-subtitle').value = appState.website.heroSubtitle;
+      document.getElementById('set-promo-text').value = appState.website.promoBannerText;
+    }
+
+    function addCategory(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-cat-name').value.trim();
+      if (!name) return;
+      appState.categories.push({ id: 'cat-' + Date.now(), name });
+      document.getElementById('new-cat-name').value = '';
+      persistState();
+      showToast('Kategori baru ditambahkan.');
+    }
+
+    function deleteCategory(id) {
+      if (appState.categories.length <= 1) return;
+      appState.categories = appState.categories.filter(c => c.id !== id);
+      persistState();
+      showToast('Kategori dihapus.');
+    }
+
+    function editProductForm(id) {
+      const p = appState.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('edit-prod-id').value = p.id;
+      document.getElementById('prod-form-title').textContent = 'Edit Produk: ' + p.name;
+      document.getElementById('prod-name').value = p.name;
+      document.getElementById('prod-category').value = p.categoryId;
+      document.getElementById('prod-packaging').value = p.packaging;
+      document.getElementById('prod-price').value = p.price || '';
+      document.getElementById('prod-status').value = p.status;
+      document.getElementById('prod-desc').value = p.description;
+      document.getElementById('prod-featured').checked = Boolean(p.featured);
+      document.getElementById('prod-img-data').value = p.image;
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-prod-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const categoryId = document.getElementById('prod-category').value;
+      const packaging = document.getElementById('prod-packaging').value.trim();
+      const price = document.getElementById('prod-price').value.trim();
+      const status = document.getElementById('prod-status').value;
+      const description = document.getElementById('prod-desc').value.trim();
+      const featured = document.getElementById('prod-featured').checked;
+      const imgData = document.getElementById('prod-img-data').value || makeIllustration(name.slice(0, 14).toUpperCase(), 'PUPUK', '#15803d', '#facc15');
+
+      const payload = { id: editId || 'prod-' + Date.now(), name, categoryId, packaging, price, status, description, featured, image: imgData };
+
+      if (editId) {
+        appState.products = appState.products.map(p => p.id === editId ? payload : p);
+      } else {
+        appState.products.unshift(payload);
+      }
+
+      e.target.reset();
+      document.getElementById('edit-prod-id').value = '';
+      document.getElementById('prod-img-data').value = '';
+      document.getElementById('prod-form-title').textContent = 'Tambah Produk Pupuk Baru';
+      persistState();
+      showToast('Produk pupuk berhasil disimpan dan tampil di website!');
+    }
+
+    function deleteProduct(id) {
+      appState.products = appState.products.filter(p => p.id !== id);
+      persistState();
+      showToast('Produk dihapus.');
+    }
+
+    function saveArticle(e) {
+      e.preventDefault();
+      const title = document.getElementById('art-title').value.trim();
+      const category = document.getElementById('art-category').value;
+      const status = document.getElementById('art-status').value;
+      const content = document.getElementById('art-content').value.trim();
+      const coverImage = document.getElementById('art-img-data').value || makeIllustration('ARTIKEL TANI', category.toUpperCase(), '#14532d', '#facc15');
+
+      appState.articles.unshift({
+        id: 'art-' + Date.now(),
+        title, category, status, content, coverImage,
+        publishedAt: new Date().toISOString().split('T')[0]
+      });
+
+      e.target.reset();
+      document.getElementById('art-img-data').value = '';
+      persistState();
+      showToast('Artikel berhasil disimpan!');
+    }
+
+    function deleteArticle(id) {
+      appState.articles = appState.articles.filter(a => a.id !== id);
+      persistState();
+      showToast('Artikel dihapus.');
+    }
+
+    async function saveGalleryPhotos(e) {
+      e.preventDefault();
+      const files = Array.from(document.getElementById('gal-files').files || []);
+      if (!files.length) return;
+      const title = document.getElementById('gal-title').value.trim();
+      const category = document.getElementById('gal-category').value;
+
+      for (let i = 0; i < files.length; i++) {
+        const img = await compressImage(files[i], 1000);
+        appState.galleries.unshift({
+          id: 'gal-' + Date.now() + '-' + i,
+          title: title || `${category} #${appState.galleries.length + 1}`,
+          category,
+          image: img
+        });
+      }
+
+      e.target.reset();
+      persistState();
+      showToast(`${files.length} foto berhasil diunggah ke galeri!`);
+    }
+
+    function deleteGallery(id) {
+      appState.galleries = appState.galleries.filter(g => g.id !== id);
+      persistState();
+      showToast('Foto galeri dihapus.');
+    }
+
+    function saveStoreProfileForm(e) {
+      e.preventDefault();
+      const newHero = document.getElementById('set-hero-img').value;
+      if (newHero) appState.profile.heroImage = newHero;
+      appState.profile.storeName = document.getElementById('set-store-name').value.trim();
+      appState.profile.shortDescription = document.getElementById('set-short-desc').value.trim();
+      appState.profile.serviceInfo = document.getElementById('set-service-info').value.trim();
+      appState.profile.commitment = document.getElementById('set-commitment').value.trim();
+      appState.profile.vision = document.getElementById('set-vision').value.trim();
+      appState.profile.mission = document.getElementById('set-mission').value.trim();
+      persistState();
+      showToast('Profil toko & foto beranda berhasil diperbarui!');
+    }
+
+    function saveContactForm(e) {
+      e.preventDefault();
+      appState.contact.phone = document.getElementById('set-phone').value.trim();
+      appState.contact.whatsapp = document.getElementById('set-wa').value.trim();
+      appState.contact.address = document.getElementById('set-address').value.trim();
+      appState.contact.operationalHours = document.getElementById('set-hours').value.trim();
+      appState.contact.mapsUrl = document.getElementById('set-maps').value.trim();
+      appState.contact.facebookName = document.getElementById('set-fb-name').value.trim();
+      appState.contact.facebookUrl = document.getElementById('set-fb-url').value.trim();
+      appState.contact.instagramName = document.getElementById('set-ig-name').value.trim();
+      appState.contact.instagramUrl = document.getElementById('set-ig-url').value.trim();
+      persistState();
+      showToast('Informasi kontak & media sosial disimpan!');
+    }
+
+    function saveWebsiteForm(e) {
+      e.preventDefault();
+      appState.website.heroTitle = document.getElementById('set-hero-title').value.trim();
+      appState.website.heroSubtitle = document.getElementById('set-hero-subtitle').value.trim();
+      appState.website.promoBannerText = document.getElementById('set-promo-text').value.trim();
+      persistState();
+      showToast('Pengaturan website berhasil disimpan!');
+    }
+
+    // Inisialisasi awal saat dokumen dimuat
+    renderAll();
+  </script>
+</body>
+</html>
