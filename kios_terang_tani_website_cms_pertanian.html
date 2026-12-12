@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kios Terang Tani | Toko Pupuk Pertanian Cikedung Lor Indramayu</title>
+    <meta name="description" content="Kios Terang Tani, penyedia kebutuhan pupuk pertanian di Cikedung Lor, Kecamatan Cikedung, Kabupaten Indramayu. Lihat katalog produk dan hubungi kami.">
+    <meta name="keywords" content="Kios Terang Tani, Toko Pupuk Indramayu, Pupuk Cikedung Lor, Pupuk Pertanian, Pupuk NPK, Pupuk Urea, Pupuk Organik">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Media Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kios Terang Tani | Solusi Kebutuhan Pupuk Pertanian Indramayu">
+    <meta property="og:description" content="Penyedia sarana produksi pertanian dan informasi pupuk terpercaya di Cikedung Lor, Kab. Indramayu.">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:image" content="https://drive.google.com/uc?export=view&id=1PJI0eHkm9Zv9TgRzzKIwvpunFOrpe-uK">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#19462e">
+    <link rel="canonical" href="#beranda">
+
+    <!-- Schema.org LocalBusiness Markup -->
+    <script type="application/ld+json" id="schema-local-business">
+    {
+      "@context": "https://schema.org",
+      "@type": "AgriculturalSupplyStore",
+      "name": "Kios Terang Tani",
+      "description": "Solusi Kebutuhan Pupuk untuk Pertanian yang Lebih Produktif di Cikedung Lor, Indramayu.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cikedung Lor",
+        "addressLocality": "Kec. Cikedung",
+        "addressRegion": "Kabupaten Indramayu, Jawa Barat",
+        "postalCode": "45262",
+        "addressCountry": "ID"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "-6.4955",
+        "longitude": "108.1885"
+      }
+    }
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        agri: {
+                            50: '#f2fbf5',
+                            100: '#e1f6e8',
+                            200: '#c4ecd2',
+                            300: '#95dcb0',
+                            400: '#5ec386',
+                            500: '#38a765',
+                            600: '#27874f',
+                            700: '#216b41',
+                            800: '#1d5536',
+                            900: '#19462e',
+                            950: '#0d2619',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Supabase JS SDK (Siap dihubungkan ke proyek Supabase nyata) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* Custom Scrollbar & Subtle Reveal Animation */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #216b41; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #19462e; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.25rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.25rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-agri-700 selection:text-white">
+
+    <!-- TOAST NOTIFICATION CONTAINER (Menggantikan alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN A: WEBSITE PENGUNJUNG (PUBLIC VIEW)                            -->
+    <!-- ===================================================================== -->
+    <div id="public-app" class="min-h-screen flex flex-col">
+
+        <!-- TOP IDENTITY BAR (Kementan RI & Pupuk Indonesia + Disclaimer) -->
+        <div class="bg-agri-950 text-white border-b border-agri-800 text-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col md:flex-row items-center justify-between gap-2">
+                <!-- Kiri: Identitas Kementerian Pertanian RI -->
+                <div class="flex items-center gap-2.5">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_Kementerian_Pertanian_Republik_Indonesia.svg" 
+                         alt="Logo Kementerian Pertanian Republik Indonesia" 
+                         class="h-7 w-auto object-contain bg-white/95 rounded p-0.5"
+                         onerror="this.style.display='none'">
+                    <span class="font-display font-bold tracking-wide text-[11px] sm:text-xs text-agri-100">
+                        KEMENTERIAN PERTANIAN REPUBLIK INDONESIA
+                    </span>
+                </div>
+
+                <!-- Tengah: Catatan Resmi Non-Afiliasi -->
+                <div class="text-[10px] text-agri-300/80 text-center italic hidden lg:block">
+                    Mitra Sarana Pertanian Masyarakat • Situs ini adalah portal informasi mandiri Kios Terang Tani (bukan situs resmi instansi pemerintah).
+                </div>
+
+                <!-- Kanan: Logo Pupuk Indonesia & Identitas Kios -->
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 bg-white/95 px-2.5 py-1 rounded-md">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Logo_Pupuk_Indonesia_%28Persero%29.png" 
+                             alt="Logo Pupuk Indonesia" 
+                             class="h-5 w-auto object-contain"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <span class="hidden sm:inline-block h-4 w-[1px] bg-agri-700"></span>
+                    <span class="font-display font-bold text-gold-400 tracking-wider text-xs uppercase" id="topbar-store-name">
+                        KIOS TERANG TANI
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- STICKY MAIN NAVIGATION -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 sm:h-20">
+                    <!-- Brand Logo -->
+                    <a href="#beranda" class="flex items-center gap-3 group">
+                        <div id="header-logo-container" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-agri-700 to-agri-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform overflow-hidden">
+                            <i data-lucide="sprout" class="w-6 h-6 text-gold-400"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-lg sm:text-xl text-agri-900 tracking-tight block leading-none" id="header-store-title">
+                                KIOS TERANG TANI
+                            </span>
+                            <span class="text-[11px] font-medium text-agri-600 tracking-wide">
+                                Sarana Produksi Pertanian
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Menu -->
+                    <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+                        <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-agri-700 hover:bg-agri-50 transition">Beranda</a>
+                        <a href="#tentang-kami" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-agri-700 hover:bg-agri-50 transition">Tentang Kami</a>
+                        <a href="#produk-pupuk" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-agri-700 hover:bg-agri-50 transition">Produk Pupuk</a>
+                        <a href="#informasi-pertanian" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-agri-700 hover:bg-agri-50 transition">Informasi Pertanian</a>
+                        <a href="#galeri" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-agri-700 hover:bg-agri-50 transition">Galeri</a>
+                        <a href="#hubungi-kami" class="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-agri-700 hover:bg-agri-50 transition">Hubungi Kami</a>
+                        <button onclick="openAdminRoute()" class="ml-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-agri-800 text-white hover:bg-agri-900 shadow-sm transition cursor-pointer">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
+                            <span>Login Admin</span>
+                        </button>
+                    </nav>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-agri-50 hover:text-agri-800 transition" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+                <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-agri-50 hover:text-agri-800">Beranda</a>
+                <a href="#tentang-kami" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-agri-50 hover:text-agri-800">Tentang Kami</a>
+                <a href="#produk-pupuk" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-agri-50 hover:text-agri-800">Produk Pupuk</a>
+                <a href="#informasi-pertanian" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-agri-50 hover:text-agri-800">Informasi Pertanian</a>
+                <a href="#galeri" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-agri-50 hover:text-agri-800">Galeri</a>
+                <a href="#hubungi-kami" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-agri-50 hover:text-agri-800">Hubungi Kami</a>
+                <div class="pt-2">
+                    <button onclick="toggleMobileMenu(); openAdminRoute();" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-agri-800 text-white hover:bg-agri-900">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i>
+                        <span>Login Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 3. HERO SECTION -->
+        <section id="beranda" class="relative overflow-hidden bg-agri-950 min-h-[540px] sm:min-h-[620px] flex items-center">
+            <!-- Background Image (Google Drive Direct Link + Fallback & Admin Upload Override) -->
+            <img id="hero-bg-image"
+                 src="https://drive.google.com/uc?export=view&id=1PJI0eHkm9Zv9TgRzzKIwvpunFOrpe-uK"
+                 alt="Pertanian Produktif Kios Terang Tani"
+                 class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80';">
+            
+            <!-- Gradient Green Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-r from-agri-950/95 via-agri-900/85 to-agri-900/55"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-agri-950/80 via-transparent to-transparent"></div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+                <div class="max-w-3xl reveal active">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-gold-400 text-xs sm:text-sm font-semibold mb-6">
+                        <i data-lucide="sun" class="w-4 h-4"></i>
+                        <span>Mitra Petani Cikedung Lor • Indramayu</span>
+                    </div>
+
+                    <h1 id="hero-title" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.15] mb-4">
+                        SELAMAT DATANG DI <span class="text-gold-400">KIOS TERANG TANI</span>
+                    </h1>
+
+                    <p id="hero-tagline" class="font-display font-bold text-lg sm:text-2xl text-agri-200 mb-4">
+                        "Solusi Kebutuhan Pupuk untuk Pertanian yang Lebih Produktif."
+                    </p>
+
+                    <p id="hero-description" class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                        Kios Terang Tani hadir untuk membantu memenuhi kebutuhan sarana produksi pertanian melalui penyediaan informasi dan produk pupuk bagi para petani.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#produk-pupuk" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-agri-950 font-display font-bold text-sm sm:text-base shadow-lg shadow-gold-500/20 transition transform hover:-translate-y-0.5">
+                            <i data-lucide="package-search" class="w-5 h-5"></i>
+                            <span>LIHAT PRODUK</span>
+                        </a>
+                        <a href="#hubungi-kami" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-display font-bold text-sm sm:text-base transition transform hover:-translate-y-0.5">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-gold-400"></i>
+                            <span>HUBUNGI KAMI</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECTION TENTANG KAMI -->
+        <section id="tentang-kami" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+                    <!-- Left Narrative -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-agri-100 text-agri-800 text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="leaf" class="w-4 h-4"></i>
+                            <span>Profil Usaha</span>
+                        </div>
+                        <h2 id="about-title" class="font-display font-extrabold text-2xl sm:text-4xl text-agri-950 leading-tight">
+                            MENGENAL KIOS TERANG TANI
+                        </h2>
+                        <p id="about-description" class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                            Kios Terang Tani merupakan usaha yang bergerak dalam penyediaan kebutuhan pupuk pertanian. Kami berkomitmen memberikan informasi produk dan pelayanan yang baik untuk membantu memenuhi kebutuhan para petani.
+                        </p>
+
+                        <!-- 4 Nilai Utama -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2" id="about-values-grid">
+                            <div class="p-4 rounded-2xl bg-agri-50/70 border border-agri-100 flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-agri-700 text-white shrink-0">
+                                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-agri-950 text-sm sm:text-base">Pelayanan Ramah</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Melayani petani dengan sepenuh hati, transparan, dan responsif.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-agri-50/70 border border-agri-100 flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-agri-700 text-white shrink-0">
+                                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-agri-950 text-sm sm:text-base">Informasi Produk</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Penjelasan detail terkait spesifikasi dan tata cara penggunaan pupuk.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-agri-50/70 border border-agri-100 flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-agri-700 text-white shrink-0">
+                                    <i data-lucide="warehouse" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-agri-950 text-sm sm:text-base">Kebutuhan Pertanian</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Menyediakan ragam sarana produksi untuk menunjang musim tanam.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-agri-50/70 border border-agri-100 flex items-start gap-3.5">
+                                <div class="p-2.5 rounded-xl bg-agri-700 text-white shrink-0">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-agri-950 text-sm sm:text-base">Mendukung Produktivitas Petani</h3>
+                                    <p class="text-xs text-slate-600 mt-1">Berperan aktif membantu peningkatan hasil panen petani lokal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Visual Card -->
+                    <div class="lg:col-span-6">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-agri-50">
+                            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Hamparan Sawah Padi Produktif" 
+                                 loading="lazy"
+                                 class="w-full h-[380px] sm:h-[440px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-agri-950/90 via-agri-950/20 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="px-3 py-1 rounded-full bg-gold-500 text-agri-950 text-xs font-extrabold">CIkedung Lor • Indramayu</span>
+                                </div>
+                                <p class="font-display font-bold text-lg sm:text-xl">
+                                    Bersama Petani Membangun Ketahanan Pangan Daerah
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. KATALOG PRODUK PUPUK -->
+        <section id="produk-pupuk" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-agri-100 text-agri-800 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i data-lucide="package" class="w-4 h-4"></i>
+                            <span>Katalog Sarana Pertanian</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-agri-950">
+                            KATALOG PRODUK PUPUK
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+                            Daftar produk pupuk dan sarana pertanian yang dikelola langsung oleh administrator Kios Terang Tani.
+                        </p>
+                    </div>
+                    <div id="catalog-stats-badge" class="text-xs font-semibold text-agri-800 bg-agri-100/80 px-4 py-2 rounded-xl self-start md:self-auto">
+                        Menampilkan 0 Produk
+                    </div>
+                </div>
+
+                <!-- Search, Category Filter & Sort Controls -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 mb-8 reveal">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <!-- Search -->
+                        <div class="md:col-span-5 relative">
+                            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="public-search-product" oninput="handlePublicCatalogFilter()"
+                                   placeholder="Cari nama pupuk atau deskripsi..."
+                                   class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-agri-600 focus:border-transparent">
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div class="md:col-span-4">
+                            <select id="public-filter-category" onchange="handlePublicCatalogFilter()"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-agri-600">
+                                <option value="ALL">Semua Kategori Produk</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort -->
+                        <div class="md:col-span-3">
+                            <select id="public-sort-product" onchange="handlePublicCatalogFilter()"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-agri-600">
+                                <option value="newest">Urutkan: Produk Terbaru</option>
+                                <option value="name_asc">Nama: A - Z</option>
+                                <option value="name_desc">Nama: Z - A</option>
+                                <option value="available">Ketersediaan: Tersedia Dulu</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category Pills -->
+                    <div id="public-category-pills" class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-slate-100"></div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="public-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="public-products-empty" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200">
+                    <div class="w-16 h-16 rounded-2xl bg-agri-50 text-agri-700 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="package-x" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Belum Ada Produk yang Cocok</h3>
+                    <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                        Silakan ubah kata kunci pencarian atau pilih kategori lain. Administrator dapat menambahkan data produk melalui Dashboard Admin.
+                    </p>
+                </div>
+
+                <!-- Pagination -->
+                <div id="public-products-pagination" class="flex items-center justify-center gap-2 mt-10"></div>
+            </div>
+        </section>
+
+        <!-- 6. INFORMASI DAN ARTIKEL PERTANIAN -->
+        <section id="informasi-pertanian" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-gold-400/20 text-agri-900 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i data-lucide="newspaper" class="w-4 h-4 text-agri-700"></i>
+                            <span>Edukasi & Berita Tani</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-agri-950">
+                            INFORMASI & ARTIKEL PERTANIAN
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+                            Tips pemupukan, informasi budidaya tanaman, berita pertanian, dan panduan agronomi untuk petani.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="article-topic-filters">
+                        <button onclick="filterPublicArticles('ALL')" class="article-filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-agri-800 text-white">Semua</button>
+                        <button onclick="filterPublicArticles('Tips Pemupukan')" class="article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-agri-50">Tips Pemupukan</button>
+                        <button onclick="filterPublicArticles('Budidaya Tanaman')" class="article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-agri-50">Budidaya</button>
+                        <button onclick="filterPublicArticles('Berita Pertanian')" class="article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-agri-50">Berita</button>
+                    </div>
+                </div>
+
+                <!-- Articles Grid -->
+                <div id="public-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GALERI FOTO -->
+        <section id="galeri" class="py-16 sm:py-24 bg-agri-950 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            <span>Dokumentasi Lapangan & Kios</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+                            GALERI KIOS TERANG TANI
+                        </h2>
+                        <p class="text-agri-200 text-sm sm:text-base mt-2 max-w-2xl">
+                            Dokumentasi aktivitas pelayanan kios, ketersediaan pupuk, dan kegiatan pertanian di lapangan.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="gallery-category-filters">
+                        <button onclick="filterPublicGallery('ALL')" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-agri-950">Semua Foto</button>
+                        <button onclick="filterPublicGallery('Foto Toko')" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Foto Toko</button>
+                        <button onclick="filterPublicGallery('Produk Pupuk')" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Produk Pupuk</button>
+                        <button onclick="filterPublicGallery('Pelayanan & Pertanian')" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Pelayanan & Pertanian</button>
+                    </div>
+                </div>
+
+                <!-- Masonry Gallery -->
+                <div id="public-gallery-grid" class="masonry-grid reveal">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. HUBUNGI KAMI DAN GOOGLE MAPS -->
+        <section id="hubungi-kami" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-agri-100 text-agri-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Lokasi & Layanan Pelanggan</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-agri-950">
+                        HUBUNGI KAMI
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        Kunjungi lokasi kios kami atau hubungi tim kami untuk informasi ketersediaan pupuk dan konsultasi kebutuhan pertanian Anda.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                    <!-- Contact Info Card -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                        <div class="space-y-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-agri-600">Identitas Usaha</span>
+                                <h3 id="contact-store-name" class="font-display font-extrabold text-2xl text-agri-950 mt-1">
+                                    Kios Terang Tani
+                                </h3>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="p-3 rounded-xl bg-agri-50 text-agri-700 shrink-0">
+                                        <i data-lucide="map-pinned" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display font-bold text-sm text-slate-900">Alamat Lengkap</h4>
+                                        <p id="contact-address" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                            Cikedung Lor, Kec. Cikedung, Kabupaten Indramayu, Jawa Barat 45262.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="p-3 rounded-xl bg-agri-50 text-agri-700 shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display font-bold text-sm text-slate-900">Nomor Telepon / WhatsApp</h4>
+                                        <p id="contact-phone-display" class="text-sm text-slate-600 mt-1 font-medium">
+                                            Belum diatur oleh administrator
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="p-3 rounded-xl bg-agri-50 text-agri-700 shrink-0">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display font-bold text-sm text-slate-900">Jam Operasional</h4>
+                                        <p id="contact-hours" class="text-sm text-slate-600 mt-1">
+                                            Senin – Sabtu: 07.30 – 17.00 WIB
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Action Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-8 mt-8 border-t border-slate-100">
+                            <a id="btn-call-phone" href="#hubungi-kami" onclick="handlePhoneClick(event)"
+                               class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white text-xs sm:text-sm font-bold transition">
+                                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                <span>Hubungi Kami</span>
+                            </a>
+                            <a id="btn-chat-wa" href="#hubungi-kami" onclick="handleWhatsAppClick(event)"
+                               class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Chat WhatsApp</span>
+                            </a>
+                            <a id="btn-maps-direction" href="https://maps.app.goo.gl/DvYtpgA48EYsMGny5" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-agri-950 text-xs sm:text-sm font-bold transition">
+                                <i data-lucide="navigation" class="w-4 h-4"></i>
+                                <span>Petunjuk Lokasi</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Embedded Google Maps -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/80 min-h-[360px] flex flex-col">
+                        <iframe id="google-maps-iframe"
+                                src="https://maps.google.com/maps?q=Cikedung%20Lor%2C%20Kec.%20Cikedung%2C%20Kabupaten%20Indramayu%2C%20Jawa%20Barat%2045262&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full min-h-[380px] border-0"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Lokasi Google Maps Kios Terang Tani">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9 & 15. FOOTER WEBSITE -->
+        <footer class="bg-agri-950 text-white pt-16 pb-8 border-t border-agri-900 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-agri-800/80">
+                    <!-- Brand Column -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-agri-800 flex items-center justify-center text-gold-400">
+                                <i data-lucide="sprout" class="w-6 h-6"></i>
+                            </div>
+                            <span class="font-display font-extrabold text-xl tracking-tight text-white" id="footer-store-name">
+                                KIOS TERANG TANI
+                            </span>
+                        </div>
+                        <p class="text-agri-200 font-medium text-sm" id="footer-tagline">
+                            "Solusi Kebutuhan Pupuk untuk Pertanian yang Lebih Produktif."
+                        </p>
+                        <p class="text-agri-300/80 text-sm leading-relaxed" id="footer-address">
+                            Cikedung Lor, Kec. Cikedung, Kabupaten Indramayu, Jawa Barat 45262.
+                        </p>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gold-400">Navigasi Cepat</h4>
+                        <ul class="space-y-2.5 text-sm text-agri-200">
+                            <li><a href="#beranda" class="hover:text-white transition">Beranda</a></li>
+                            <li><a href="#tentang-kami" class="hover:text-white transition">Tentang Kami</a></li>
+                            <li><a href="#produk-pupuk" class="hover:text-white transition">Produk</a></li>
+                            <li><a href="#informasi-pertanian" class="hover:text-white transition">Informasi Pertanian</a></li>
+                            <li><a href="#hubungi-kami" class="hover:text-white transition">Hubungi Kami</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Social Media (Hanya tampil jika tautan sudah diatur oleh admin) -->
+                    <div class="lg:col-span-3 space-y-3">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gold-400">Media Sosial</h4>
+                        <p class="text-xs text-agri-300/80">Ikuti pembaruan informasi stok pupuk dan edukasi pertanian kami:</p>
+                        <div id="footer-social-links" class="flex items-center gap-3 pt-2">
+                            <!-- Rendered dynamically only when links exist -->
+                        </div>
+                        <p id="footer-social-empty" class="text-xs italic text-agri-400/70 hidden">
+                            Tautan media sosial belum ditambahkan oleh administrator.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SEO & Deployment Metadata Helper (Sitemap XML & Robots.txt Preview) -->
+                <details class="mt-6 rounded-2xl bg-agri-900/60 border border-agri-800/80 p-4 text-xs text-agri-200">
+                    <summary class="cursor-pointer font-semibold text-gold-400 select-none">
+                        Referensi SEO Teknis (robots.txt & sitemap.xml untuk Deployment)
+                    </summary>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3 font-mono text-[11px] text-emerald-200">
+                        <div class="bg-agri-950/90 p-3 rounded-xl border border-agri-800">
+                            <span class="block text-agri-400 mb-1">robots.txt</span>
+                            User-agent: *<br>Allow: /<br>Disallow: /admin/<br>Sitemap: /sitemap.xml
+                        </div>
+                        <div class="bg-agri-950/90 p-3 rounded-xl border border-agri-800">
+                            <span class="block text-agri-400 mb-1">sitemap.xml</span>
+                            &lt;urlset&gt;&lt;url&gt;&lt;loc&gt;/#beranda&lt;/loc&gt;&lt;priority&gt;1.0&lt;/priority&gt;&lt;/url&gt;&lt;/urlset&gt;
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Copyright & Admin Shortcut -->
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-agri-300/80">
+                    <p>© 2026 Kios Terang Tani. All Rights Reserved.</p>
+                    <div class="flex items-center gap-4">
+                        <button onclick="openAdminRoute()" class="hover:text-gold-400 transition underline">Portal Administrator</button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DETAIL PRODUK & ARTIKEL (PUBLIC)                                -->
+    <!-- ===================================================================== -->
+    <div id="public-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-8 animate-fade-in">
+            <div id="public-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN B: HALAMAN LOGIN ADMIN (/admin/login)                          -->
+    <!-- ===================================================================== -->
+    <div id="admin-login-view" class="hidden min-h-screen bg-gradient-to-br from-agri-950 via-agri-900 to-slate-900 flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/10">
+            <!-- Header Login -->
+            <div class="bg-agri-900 p-6 sm:p-8 text-center text-white relative">
+                <button onclick="closeAdminRoute()" class="absolute left-4 top-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs flex items-center gap-1 transition" title="Kembali ke Website">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Beranda</span>
+                </button>
+                <div class="w-14 h-14 rounded-2xl bg-gold-500 text-agri-950 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h1 class="font-display font-extrabold text-xl sm:text-2xl">ADMINISTRATOR PORTAL</h1>
+                <p class="text-agri-200 text-xs mt-1">KIOS TERANG TANI • Sistem Manajemen Konten & Database</p>
+            </div>
+
+            <!-- Form Login -->
+            <div id="login-form-container" class="p-6 sm:p-8 space-y-5">
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Email Administrator</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="email" id="login-email" required
+                                   placeholder="admin@kiosterangtani.id"
+                                   class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-agri-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Password</label>
+                            <button type="button" onclick="toggleResetPasswordForm(true)" class="text-xs font-semibold text-agri-700 hover:underline">
+                                Lupa password?
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="password" id="login-password" required
+                                   placeholder="••••••••"
+                                   class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-agri-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>MASUK KE DASHBOARD</span>
+                    </button>
+                </form>
+
+                <!-- Info Akses Awal (Tanpa Registrasi Publik) -->
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 space-y-1">
+                    <div class="font-bold flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+                        <span>Akses Terbatas (Tanpa Registrasi Publik)</span>
+                    </div>
+                    <p class="text-[11px] leading-relaxed">
+                        Kredensial bawaan sistem: <code class="bg-amber-100 px-1 rounded font-bold">admin@kiosterangtani.id</code> / <code class="bg-amber-100 px-1 rounded font-bold">TerangTani2026!</code> (Terhubung otomatis ke Supabase Auth jika dikonfigurasi).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Form Reset Password -->
+            <div id="reset-form-container" class="hidden p-6 sm:p-8 space-y-5">
+                <div class="text-center">
+                    <h2 class="font-display font-bold text-lg text-slate-900">Reset Password Administrator</h2>
+                    <p class="text-xs text-slate-500 mt-1">Masukkan email administrator terdaftar untuk menerima tautan verifikasi reset password.</p>
+                </div>
+                <form onsubmit="handleResetPassword(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Email Terdaftar</label>
+                        <input type="email" id="reset-email" required placeholder="admin@kiosterangtani.id"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-agri-600 focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm transition">
+                        Kirim Email Verifikasi Reset
+                    </button>
+                    <button type="button" onclick="toggleResetPasswordForm(false)" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+                        Kembali ke Halaman Login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BAGIAN C: DASHBOARD ADMINISTRATOR (13 MENU LENGKAP)                   -->
+    <!-- ===================================================================== -->
+    <div id="admin-dashboard-view" class="hidden min-h-screen bg-slate-100 flex flex-col lg:flex-row">
+        
+        <!-- Sidebar Navigation -->
+        <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-agri-950 text-white transform -translate-x-full lg:translate-x-0 lg:static lg:inset-auto transition-transform duration-300 flex flex-col shrink-0">
+            <!-- Sidebar Header -->
+            <div class="p-5 border-b border-agri-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500 text-agri-950 flex items-center justify-center font-bold">
+                        <i data-lucide="sprout" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-sm tracking-wide block">KIOS TERANG TANI</span>
+                        <span class="text-[10px] text-agri-300 uppercase tracking-widest">Admin Panel CMS</span>
+                    </div>
+                </div>
+                <button onclick="toggleAdminSidebar()" class="lg:hidden p-1.5 rounded-lg text-agri-300 hover:bg-agri-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 13 Menu Navigasi Dashboard -->
+            <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm" id="admin-nav-menu">
+                <button onclick="switchAdminTab('dashboard')" data-tab="dashboard" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold bg-agri-800 text-gold-400">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>1. Dashboard Utama</span>
+                </button>
+                <button onclick="switchAdminTab('products')" data-tab="products" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="package" class="w-4 h-4"></i><span>2. Kelola Produk</span>
+                </button>
+                <button onclick="switchAdminTab('categories')" data-tab="categories" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="tags" class="w-4 h-4"></i><span>3. Kategori Produk</span>
+                </button>
+                <button onclick="switchAdminTab('articles')" data-tab="articles" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="file-text" class="w-4 h-4"></i><span>4. Artikel & Informasi</span>
+                </button>
+                <button onclick="switchAdminTab('galleries')" data-tab="galleries" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="images" class="w-4 h-4"></i><span>5. Galeri Foto</span>
+                </button>
+                <button onclick="switchAdminTab('profile')" data-tab="profile" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="store" class="w-4 h-4"></i><span>6. Profil Toko</span>
+                </button>
+                <button onclick="switchAdminTab('contact')" data-tab="contact" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i><span>7. Kontak & WhatsApp</span>
+                </button>
+                <button onclick="switchAdminTab('maps')" data-tab="maps" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i><span>8. Google Maps</span>
+                </button>
+                <button onclick="switchAdminTab('social')" data-tab="social" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="share-2" class="w-4 h-4"></i><span>9. Media Sosial</span>
+                </button>
+                <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="settings" class="w-4 h-4"></i><span>10. Pengaturan Website</span>
+                </button>
+                <button onclick="switchAdminTab('database')" data-tab="database" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="database" class="w-4 h-4"></i><span>11. Pengaturan Database</span>
+                </button>
+                <button onclick="switchAdminTab('admins')" data-tab="admins" class="admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900">
+                    <i data-lucide="users" class="w-4 h-4"></i><span>12. Manajemen Admin</span>
+                </button>
+                <div class="pt-3 mt-3 border-t border-agri-800">
+                    <button onclick="handleAdminLogout()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-rose-300 hover:bg-rose-950/60 transition">
+                        <i data-lucide="log-out" class="w-4 h-4"></i><span>13. Logout</span>
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Admin Workspace -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Admin Header -->
+            <header class="bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between sticky top-0 z-30">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleAdminSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <h2 id="admin-topbar-title" class="font-display font-bold text-base sm:text-lg text-slate-900">
+                        Dashboard Utama
+                    </h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="db-connection-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Database Aktif</span>
+                    </span>
+                    <button onclick="closeAdminRoute()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-agri-50 text-agri-800 hover:bg-agri-100 border border-agri-200 transition">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>Lihat Website</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Admin Tab Content -->
+            <main id="admin-content-area" class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+                <!-- Rendered dynamically by JS based on active tab -->
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CORE APPLICATION ARCHITECTURE & STATE MANAGEMENT (ES6+)               -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ARSITEKTUR DATABASE & STATE MANAGEMENT KIOS TERANG TANI
+         * Mencakup tabel: users/administrators, products, categories, articles,
+         * galleries, store_settings, social_media, contact_information, activity_logs.
+         */
+
+        const STORAGE_KEY = 'kios_terang_tani_db_v1';
+        const SESSION_KEY = 'kios_terang_tani_session_v1';
+
+        // Default Initial State (Dilengkapi penandaan Data Contoh sesuai instruksi)
+        const DEFAULT_DB = {
+            store_settings: {
+                store_name: 'KIOS TERANG TANI',
+                tagline: 'Solusi Kebutuhan Pupuk untuk Pertanian yang Lebih Produktif.',
+                hero_title: 'SELAMAT DATANG DI KIOS TERANG TANI',
+                hero_description: 'Kios Terang Tani hadir untuk membantu memenuhi kebutuhan sarana produksi pertanian melalui penyediaan informasi dan produk pupuk bagi para petani.',
+                hero_image: 'https://drive.google.com/uc?export=view&id=1PJI0eHkm9Zv9TgRzzKIwvpunFOrpe-uK',
+                logo_image: '',
+                about_title: 'MENGENAL KIOS TERANG TANI',
+                about_description: 'Kios Terang Tani merupakan usaha yang bergerak dalam penyediaan kebutuhan pupuk pertanian. Kami berkomitmen memberikan informasi produk dan pelayanan yang baik untuk membantu memenuhi kebutuhan para petani.',
+                seo_title: 'Kios Terang Tani | Toko Pupuk Pertanian Cikedung Lor Indramayu',
+                seo_description: 'Kios Terang Tani, penyedia kebutuhan pupuk pertanian di Cikedung Lor, Kecamatan Cikedung, Kabupaten Indramayu. Lihat katalog produk dan hubungi kami.'
+            },
+            contact_information: {
+                address: 'Cikedung Lor, Kec. Cikedung, Kabupaten Indramayu, Jawa Barat 45262.',
+                phone: '',
+                whatsapp: '',
+                operational_hours: 'Senin – Sabtu: 07.30 – 17.00 WIB',
+                maps_short_url: 'https://maps.app.goo.gl/DvYtpgA48EYsMGny5',
+                maps_embed_url: 'https://maps.google.com/maps?q=Cikedung%20Lor%2C%20Kec.%20Cikedung%2C%20Kabupaten%20Indramayu%2C%20Jawa%20Barat%2045262&t=&z=15&ie=UTF8&iwloc=&output=embed'
+            },
+            social_media: {
+                facebook: '',
+                instagram: '',
+                whatsapp_channel: ''
+            },
+            categories: [
+                { id: 'cat-1', name: 'Pupuk Subsidi', description: 'Pupuk bersubsidi sesuai alokasi dan ketentuan pemerintah.' },
+                { id: 'cat-2', name: 'Pupuk Non-Subsidi', description: 'Pupuk komersial umum untuk berbagai komoditas pertanian.' },
+                { id: 'cat-3', name: 'Pupuk Organik', description: 'Pupuk berbahan organik untuk memperbaiki struktur dan kesuburan tanah.' },
+                { id: 'cat-4', name: 'Pupuk NPK', description: 'Pupuk majemuk dengan kandungan Nitrogen, Fosfor, dan Kalium.' },
+                { id: 'cat-5', name: 'Pupuk Urea', description: 'Pupuk sumber Nitrogen untuk pertumbuhan vegetatif tanaman.' },
+                { id: 'cat-6', name: 'Produk Pertanian Lainnya', description: 'Sarana penunjang budidaya pertanian lainnya.' }
+            ],
+            products: [
+                {
+                    id: 'prod-sample-1',
+                    name: '[Data Contoh] Pupuk NPK Majemuk Kemasan Karung',
+                    category_id: 'cat-4',
+                    description: 'Data contoh katalog: Pupuk majemuk untuk mendukung pertumbuhan tanaman pangan dan hortikultura. Silakan ubah atau hapus data ini melalui Dashboard Administrator sesuai stok riil Kios Terang Tani.',
+                    weight: '50 Kg',
+                    price: '',
+                    available: true,
+                    visible: true,
+                    image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80',
+                    created_at: '2026-01-10T08:00:00Z'
+                },
+                {
+                    id: 'prod-sample-2',
+                    name: '[Data Contoh] Pupuk Organik Granul',
+                    category_id: 'cat-3',
+                    description: 'Data contoh katalog: Pupuk organik untuk membantu menggemburkan tanah sawah dan kebun. Administrator dapat memperbarui nama, kemasan, harga, dan foto produk melalui menu Kelola Produk.',
+                    weight: '40 Kg',
+                    price: '',
+                    available: true,
+                    visible: true,
+                    image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80',
+                    created_at: '2026-01-11T09:00:00Z'
+                }
+            ],
+            articles: [
+                {
+                    id: 'art-1',
+                    title: 'Panduan Pemupukan Berimbang untuk Meningkatkan Produktivitas Padi Sawah',
+                    topic: 'Tips Pemupukan',
+                    date: '2026-02-12',
+                    summary: 'Penerapan pemupukan berimbang sesuai fase pertumbuhan tanaman padi membantu mengoptimalkan pengisian bulir dan menjaga kesuburan lahan jangka panjang.',
+                    content: 'Pemupukan berimbang merupakan prinsip pemberian unsur hara makro dan mikro sesuai kebutuhan tanaman serta status hara tanah. Pada budidaya padi sawah di wilayah Indramayu, pemupukan dasar dilakukan pada umur 7–10 hari setelah tanam (HST), dilanjutkan pemupukan susulan pertama pada fase anakan aktif (21–25 HST) dan fase primordia (35–40 HST). Konsultasikan kebutuhan sarana produksi Anda langsung bersama Kios Terang Tani.',
+                    image: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'art-2',
+                    title: 'Manfaat Penambahan Bahan Organik pada Lahan Pertanian Intensif',
+                    topic: 'Budidaya Tanaman',
+                    date: '2026-02-18',
+                    summary: 'Penggunaan pupuk organik secara rutin memperbaiki kemampuan tanah menahan air serta meningkatkan efektivitas penyerapan pupuk anorganik oleh akar tanaman.',
+                    content: 'Lahan pertanian yang ditanami secara terus-menerus membutuhkan pemulihan struktur tanah melalui penambahan bahan organik. Pupuk organik berperan memperbaiki sifat fisik, kimia, dan biologi tanah sehingga perakaran tanaman berkembang lebih sehat dan tahan terhadap cekaman cuaca.',
+                    image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=80'
+                },
+                {
+                    id: 'art-3',
+                    title: 'Persiapan Sarana Produksi Menghadapi Musim Tanam di Kecamatan Cikedung',
+                    topic: 'Berita Pertanian',
+                    date: '2026-03-01',
+                    summary: 'Perencanaan kebutuhan pupuk sejak awal musim tanam membantu petani memastikan ketepatan waktu aplikasi pemupukan di lahan.',
+                    content: 'Kios Terang Tani mengajak para petani di Cikedung Lor dan sekitarnya untuk merencanakan kebutuhan pupuk sejak dini sebelum jadwal tanam dimulai. Dengan persiapan yang matang, aplikasi pemupukan dapat dilakukan tepat waktu dan sesuai dosis anjuran penyuluh pertanian setempat.',
+                    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80'
+                }
+            ],
+            galleries: [
+                {
+                    id: 'gal-1',
+                    title: 'Hamparan Lahan Pertanian Produktif',
+                    category: 'Pelayanan & Pertanian',
+                    caption: 'Mendukung produktivitas tanaman pangan petani lokal.',
+                    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 'gal-2',
+                    title: 'Kesiapan Sarana Produksi Pertanian',
+                    category: 'Produk Pupuk',
+                    caption: 'Penyediaan kebutuhan pupuk pertanian untuk musim tanam.',
+                    image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 'gal-3',
+                    title: 'Pelayanan & Konsultasi Petani',
+                    category: 'Foto Toko',
+                    caption: 'Pelayanan ramah dan informasi produk bagi petani Cikedung Lor.',
+                    image: 'https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=800&q=80'
+                }
+            ],
+            administrators: [
+                {
+                    id: 'adm-1',
+                    name: 'Administrator Utama',
+                    email: 'admin@kiosterangtani.id',
+                    role: 'Super Admin',
+                    created_at: '2026-01-01'
+                }
+            ],
+            activity_logs: [
+                { id: 'log-1', action: 'Sistem diinisialisasi dengan arsitektur database Kios Terang Tani', user: 'System', timestamp: new Date().toLocaleString('id-ID') }
+            ],
+            integration_config: {
+                supabase_url: '',
+                supabase_anon_key: '',
+                google_sheet_id: '1zed4UOnjqzC4Wen2bsqPvkUXPLsAXq8bXtA_VEB_2FI',
+                google_sheet_gid: '0',
+                last_sync: null
+            }
+        };
+
+        // Load & Save Database State
+        let db = loadDatabase();
+        let supabaseClient = null;
+        let currentSession = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+
+        // Public UI Pagination & Filter State
+        let publicCatalogState = {
+            search: '',
+            category: 'ALL',
+            sort: 'newest',
+            page: 1,
+            perPage: 6
+        };
+        let activeArticleTopic = 'ALL';
+        let activeGalleryCategory = 'ALL';
+        let currentAdminTab = 'dashboard';
+
+        function loadDatabase() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
+                    return JSON.parse(JSON.stringify(DEFAULT_DB));
+                }
+                return { ...DEFAULT_DB, ...JSON.parse(raw) };
+            } catch (e) {
+                console.error('Gagal memuat penyimpanan lokal:', e);
+                return JSON.parse(JSON.stringify(DEFAULT_DB));
+            }
+        }
+
+        function saveDatabase(logMessage = null) {
+            try {
+                if (logMessage) {
+                    db.activity_logs.unshift({
+                        id: 'log-' + Date.now(),
+                        action: logMessage,
+                        user: currentSession ? currentSession.email : 'Administrator',
+                        timestamp: new Date().toLocaleString('id-ID')
+                    });
+                    if (db.activity_logs.length > 50) db.activity_logs.pop();
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+                renderPublicWebsite();
+                updateLocalBusinessSchema();
+                syncToSupabaseIfConfigured();
+            } catch (e) {
+                showToast('Peringatan: Kapasitas penyimpanan browser penuh. Gunakan gambar terkompresi.', 'error');
+            }
+        }
+
+        function updateLocalBusinessSchema() {
+            const schemaEl = document.getElementById('schema-local-business');
+            if (!schemaEl) return;
+            try {
+                const schema = {
+                    "@context": "https://schema.org",
+                    "@type": "AgriculturalSupplyStore",
+                    "name": db.store_settings.store_name || "Kios Terang Tani",
+                    "description": db.store_settings.seo_description || db.store_settings.about_description,
+                    "telephone": db.contact_information.phone || db.contact_information.whatsapp || undefined,
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": db.contact_information.address || "Cikedung Lor",
+                        "addressLocality": "Kec. Cikedung",
+                        "addressRegion": "Kabupaten Indramayu, Jawa Barat",
+                        "postalCode": "45262",
+                        "addressCountry": "ID"
+                    },
+                    "geo": {
+                        "@type": "GeoCoordinates",
+                        "latitude": "-6.4955",
+                        "longitude": "108.1885"
+                    }
+                };
+                schemaEl.textContent = JSON.stringify(schema, null, 2);
+            } catch (err) {
+                console.warn('Gagal memperbarui schema JSON-LD:', err);
+            }
+        }
+
+        function initSupabaseClient() {
+            const { supabase_url, supabase_anon_key } = db.integration_config || {};
+            if (supabase_url && supabase_anon_key && window.supabase) {
+                try {
+                    supabaseClient = window.supabase.createClient(supabase_url, supabase_anon_key);
+                    const badge = document.getElementById('db-connection-badge');
+                    if (badge) {
+                        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Supabase Terhubung</span>`;
+                    }
+                } catch (err) {
+                    console.warn('Konfigurasi Supabase belum valid:', err);
+                }
+            }
+        }
+
+        async function syncToSupabaseIfConfigured() {
+            if (!supabaseClient) return;
+            try {
+                await supabaseClient.from('store_settings').upsert({
+                    id: 1,
+                    payload: {
+                        store_settings: db.store_settings,
+                        contact_information: db.contact_information,
+                        social_media: db.social_media
+                    }
+                });
+            } catch (e) {
+                console.warn('Sinkronisasi background Supabase menunggu tabel siap:', e.message);
+            }
+        }
+
+        // =====================================================================
+        // IMAGE COMPRESSION & FILE UPLOAD HELPER (NO URL REQUIRED)
+        // =====================================================================
+        function processImageUpload(file, maxWidth = 1000, quality = 0.78) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('File yang dipilih harus berupa gambar (JPG, PNG, WebP).'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        // Konversi ke WebP teroptimasi untuk kecepatan loading & SEO
+                        const optimizedDataUrl = canvas.toDataURL('image/webp', quality);
+                        resolve(optimizedDataUrl);
+                    };
+                    img.onerror = () => reject(new Error('Gagal memproses gambar.'));
+                    img.src = event.target.result;
+                };
+                reader.onerror = () => reject(new Error('Gagal membaca file dari perangkat.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // =====================================================================
+        // TOAST NOTIFICATION UI (PENGGANTI alert())
+        // =====================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-rose-600 text-white' : (type === 'warning' ? 'bg-amber-500 text-slate-950' : 'bg-agri-900 text-white');
+            const iconName = type === 'error' ? 'alert-circle' : (type === 'warning' ? 'alert-triangle' : 'check-circle-2');
+            
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border border-white/10 text-sm font-medium transition-all transform translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 shrink-0"></i>
+                <span class="flex-1">${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // =====================================================================
+        // RENDER PUBLIC WEBSITE SECTIONS
+        // =====================================================================
+        function renderPublicWebsite() {
+            const s = db.store_settings;
+            const c = db.contact_information;
+            const soc = db.social_media;
+
+            // SEO & Title Update
+            document.title = s.seo_title || 'Kios Terang Tani | Toko Pupuk Pertanian Cikedung Lor Indramayu';
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute('content', s.seo_description);
+
+            // Header & Topbar
+            document.getElementById('topbar-store-name').textContent = s.store_name;
+            document.getElementById('header-store-title').textContent = s.store_name;
+            if (s.logo_image) {
+                document.getElementById('header-logo-container').innerHTML = `<img src="${s.logo_image}" alt="Logo ${s.store_name}" class="w-full h-full object-cover">`;
+            }
+
+            // Hero Section
+            document.getElementById('hero-title').textContent = s.hero_title;
+            document.getElementById('hero-tagline').textContent = `"${s.tagline}"`;
+            document.getElementById('hero-description').textContent = s.hero_description;
+            if (s.hero_image) {
+                document.getElementById('hero-bg-image').src = s.hero_image;
+            }
+
+            // About Section
+            document.getElementById('about-title').textContent = s.about_title;
+            document.getElementById('about-description').textContent = s.about_description;
+
+            // Contact & Maps
+            document.getElementById('contact-store-name').textContent = s.store_name;
+            document.getElementById('contact-address').textContent = c.address;
+            document.getElementById('contact-hours').textContent = c.operational_hours;
+            
+            const phoneDisplay = document.getElementById('contact-phone-display');
+            if (c.phone || c.whatsapp) {
+                phoneDisplay.textContent = [c.phone, c.whatsapp ? `WA: ${c.whatsapp}` : ''].filter(Boolean).join(' • ');
+            } else {
+                phoneDisplay.textContent = 'Hubungi langsung di lokasi kios (Nomor belum diatur admin)';
+            }
+
+            if (c.maps_short_url) {
+                document.getElementById('btn-maps-direction').href = c.maps_short_url;
+            }
+            if (c.maps_embed_url) {
+                const iframe = document.getElementById('google-maps-iframe');
+                if (iframe.src !== c.maps_embed_url) iframe.src = c.maps_embed_url;
+            }
+
+            // Footer
+            document.getElementById('footer-store-name').textContent = s.store_name;
+            document.getElementById('footer-tagline').textContent = `"${s.tagline}"`;
+            document.getElementById('footer-address').textContent = c.address;
+
+            // Social Media Footer (Hanya tampil jika admin sudah mengisi tautan)
+            const socialContainer = document.getElementById('footer-social-links');
+            const socialEmpty = document.getElementById('footer-social-empty');
+            let socialHTML = '';
+            if (soc.facebook && soc.facebook.trim() !== '') {
+                socialHTML += `<a href="${soc.facebook}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-agri-800 hover:bg-gold-500 hover:text-agri-950 flex items-center justify-center transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>`;
+            }
+            if (soc.instagram && soc.instagram.trim() !== '') {
+                socialHTML += `<a href="${soc.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-agri-800 hover:bg-gold-500 hover:text-agri-950 flex items-center justify-center transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>`;
+            }
+            if (c.whatsapp && c.whatsapp.trim() !== '') {
+                const waNum = formatWhatsAppNumber(c.whatsapp);
+                socialHTML += `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-agri-800 hover:bg-gold-500 hover:text-agri-950 flex items-center justify-center transition"><i data-lucide="message-circle" class="w-5 h-5"></i></a>`;
+            }
+
+            if (socialHTML) {
+                socialContainer.innerHTML = socialHTML;
+                socialContainer.classList.remove('hidden');
+                socialEmpty.classList.add('hidden');
+            } else {
+                socialContainer.innerHTML = '';
+                socialContainer.classList.add('hidden');
+                socialEmpty.classList.remove('hidden');
+            }
+
+            // Render Catalog Categories, Products, Articles, Gallery
+            renderPublicCategoryFilterOptions();
+            renderPublicProducts();
+            renderPublicArticles();
+            renderPublicGallery();
+            lucide.createIcons();
+        }
+
+        function formatWhatsAppNumber(raw) {
+            let digits = (raw || '').replace(/\D/g, '');
+            if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+            return digits;
+        }
+
+        function handlePhoneClick(e) {
+            const phone = db.contact_information.phone || db.contact_information.whatsapp;
+            if (!phone) {
+                e.preventDefault();
+                showToast('Nomor telepon toko belum diatur oleh administrator.', 'warning');
+                return;
+            }
+            e.currentTarget.href = `tel:${phone.replace(/\s+/g, '')}`;
+        }
+
+        function handleWhatsAppClick(e, customText = '') {
+            const wa = db.contact_information.whatsapp || db.contact_information.phone;
+            if (!wa) {
+                e.preventDefault();
+                showToast('Nomor WhatsApp toko belum diatur oleh administrator.', 'warning');
+                return;
+            }
+            const waNum = formatWhatsAppNumber(wa);
+            const text = encodeURIComponent(customText || `Halo ${db.store_settings.store_name}, saya ingin menanyakan informasi produk pupuk pertanian.`);
+            window.open(`https://wa.me/${waNum}?text=${text}`, '_blank', 'noopener,noreferrer');
+            e.preventDefault();
+        }
+
+        function renderPublicCategoryFilterOptions() {
+            const select = document.getElementById('public-filter-category');
+            const pills = document.getElementById('public-category-pills');
+            const currentVal = publicCatalogState.category;
+
+            let optionsHTML = `<option value="ALL">Semua Kategori Produk</option>`;
+            let pillsHTML = `<button onclick="setPublicCategory('ALL')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${currentVal === 'ALL' ? 'bg-agri-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-agri-50'}">Semua</button>`;
+
+            db.categories.forEach(cat => {
+                optionsHTML += `<option value="${cat.id}" ${currentVal === cat.id ? 'selected' : ''}>${cat.name}</option>`;
+                pillsHTML += `<button onclick="setPublicCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${currentVal === cat.id ? 'bg-agri-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-agri-50'}">${cat.name}</button>`;
+            });
+
+            select.innerHTML = optionsHTML;
+            pills.innerHTML = pillsHTML;
+        }
+
+        function setPublicCategory(catId) {
+            publicCatalogState.category = catId;
+            publicCatalogState.page = 1;
+            renderPublicCategoryFilterOptions();
+            renderPublicProducts();
+        }
+
+        function handlePublicCatalogFilter() {
+            publicCatalogState.search = document.getElementById('public-search-product').value.trim().toLowerCase();
+            publicCatalogState.category = document.getElementById('public-filter-category').value;
+            publicCatalogState.sort = document.getElementById('public-sort-product').value;
+            publicCatalogState.page = 1;
+            renderPublicCategoryFilterOptions();
+            renderPublicProducts();
+        }
+
+        function renderPublicProducts() {
+            const grid = document.getElementById('public-products-grid');
+            const emptyState = document.getElementById('public-products-empty');
+            const paginationEl = document.getElementById('public-products-pagination');
+            const statsBadge = document.getElementById('catalog-stats-badge');
+
+            // Filter visible products only
+            let filtered = db.products.filter(p => p.visible !== false);
+
+            if (publicCatalogState.search) {
+                filtered = filtered.filter(p =>
+                    p.name.toLowerCase().includes(publicCatalogState.search) ||
+                    (p.description && p.description.toLowerCase().includes(publicCatalogState.search))
+                );
+            }
+
+            if (publicCatalogState.category !== 'ALL') {
+                filtered = filtered.filter(p => p.category_id === publicCatalogState.category);
+            }
+
+            // Sort
+            filtered.sort((a, b) => {
+                if (publicCatalogState.sort === 'name_asc') return a.name.localeCompare(b.name);
+                if (publicCatalogState.sort === 'name_desc') return b.name.localeCompare(a.name);
+                if (publicCatalogState.sort === 'available') return (b.available === true) - (a.available === true);
+                return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+            });
+
+            statsBadge.textContent = `Menampilkan ${filtered.length} Produk`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                paginationEl.innerHTML = '';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Pagination
+            const totalPages = Math.ceil(filtered.length / publicCatalogState.perPage);
+            if (publicCatalogState.page > totalPages) publicCatalogState.page = 1;
+            const startIdx = (publicCatalogState.page - 1) * publicCatalogState.perPage;
+            const paginated = filtered.slice(startIdx, startIdx + publicCatalogState.perPage);
+
+            grid.innerHTML = paginated.map(prod => {
+                const cat = db.categories.find(c => c.id === prod.category_id);
+                const catName = cat ? cat.name : 'Umum';
+                const imgUrl = prod.image || 'https://placehold.co/600x400/1d5536/ffffff?text=Produk+Pupuk';
+                const statusBadge = prod.available
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Tersedia</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Stok Kosong</span>`;
+
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 transition-all duration-300 flex flex-col group">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="${imgUrl}" alt="${prod.name}" loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3">
+                                <span class="px-3 py-1 rounded-xl bg-agri-950/85 backdrop-blur-sm text-gold-400 text-xs font-bold">
+                                    ${catName}
+                                </span>
+                            </div>
+                            <div class="absolute top-3 right-3">
+                                ${statusBadge}
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
+                                    <span class="font-semibold text-agri-700 flex items-center gap-1">
+                                        <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+                                        Kemasan: ${prod.weight || '-'}
+                                    </span>
+                                    ${prod.price ? `<span class="font-bold text-slate-900 bg-gold-400/25 px-2.5 py-0.5 rounded-lg">${prod.price}</span>` : ''}
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 line-clamp-2 group-hover:text-agri-800 transition">
+                                    ${prod.name}
+                                </h3>
+                                <p class="text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">
+                                    ${prod.description || 'Informasi detail produk tersedia melalui Kios Terang Tani.'}
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                                <button onclick="openProductDetailModal('${prod.id}')"
+                                        class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-agri-700 hover:bg-agri-50 text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="eye" class="w-4 h-4 text-agri-700"></i>
+                                    <span>Detail Produk</span>
+                                </button>
+                                <button onclick="orderProductWhatsApp('${prod.id}')"
+                                        class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>Pesan WA</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Render Pagination Buttons
+            if (totalPages > 1) {
+                let pageBtns = '';
+                for (let i = 1; i <= totalPages; i++) {
+                    pageBtns += `
+                        <button onclick="goToProductPage(${i})"
+                                class="w-10 h-10 rounded-xl font-bold text-sm transition ${i === publicCatalogState.page ? 'bg-agri-800 text-white shadow' : 'bg-white text-slate-700 border border-slate-200 hover:bg-agri-50'}">
+                            ${i}
+                        </button>
+                    `;
+                }
+                paginationEl.innerHTML = pageBtns;
+            } else {
+                paginationEl.innerHTML = '';
+            }
+
+            lucide.createIcons();
+        }
+
+        function goToProductPage(page) {
+            publicCatalogState.page = page;
+            renderPublicProducts();
+            document.getElementById('produk-pupuk').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function orderProductWhatsApp(prodId) {
+            const prod = db.products.find(p => p.id === prodId);
+            if (!prod) return;
+            const cat = db.categories.find(c => c.id === prod.category_id);
+            const msg = `Halo ${db.store_settings.store_name}, saya tertarik dengan produk:\n• Nama: ${prod.name}\n• Kategori: ${cat ? cat.name : '-'}\n• Kemasan: ${prod.weight || '-'}\nMohon informasi ketersediaan dan pemesanannya. Terima kasih.`;
+            handleWhatsAppClick(new Event('click'), msg);
+        }
+
+        function openProductDetailModal(prodId) {
+            const prod = db.products.find(p => p.id === prodId);
+            if (!prod) return;
+            const cat = db.categories.find(c => c.id === prod.category_id);
+            const imgUrl = prod.image || 'https://placehold.co/800x500/1d5536/ffffff?text=Produk+Pupuk';
+
+            const modal = document.getElementById('public-detail-modal');
+            const content = document.getElementById('public-modal-content');
+            content.innerHTML = `
+                <div class="relative h-64 sm:h-72 bg-slate-100">
+                    <img src="${imgUrl}" alt="${prod.name}" class="w-full h-full object-cover">
+                    <button onclick="closePublicModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/75 text-white hover:bg-slate-900 flex items-center justify-center transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    <span class="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-xl bg-agri-900 text-gold-400 text-xs font-bold">
+                        ${cat ? cat.name : 'Kategori Umum'}
+                    </span>
+                </div>
+                <div class="p-6 sm:p-8 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${prod.name}</h3>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${prod.available ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            ${prod.available ? 'Status: Tersedia' : 'Status: Stok Kosong'}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Berat / Kemasan</span>
+                            <span class="font-bold text-slate-900">${prod.weight || 'Sesuai kemasan'}</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-500 block">Informasi Harga</span>
+                            <span class="font-bold text-agri-800">${prod.price || 'Hubungi Kios untuk info harga'}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-slate-900 mb-1.5">Deskripsi & Keterangan Produk</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${prod.description || '-'}</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100">
+                        <button onclick="orderProductWhatsApp('${prod.id}')" class="flex-1 py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Pesan / Tanya via WhatsApp</span>
+                        </button>
+                        <button onclick="closePublicModal()" class="py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function filterPublicArticles(topic) {
+            activeArticleTopic = topic;
+            document.querySelectorAll('.article-filter-btn').forEach(btn => {
+                if ((topic === 'ALL' && btn.textContent.trim() === 'Semua') || btn.textContent.includes(topic.split(' ')[0])) {
+                    btn.className = 'article-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-agri-800 text-white';
+                } else {
+                    btn.className = 'article-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-agri-50';
+                }
+            });
+            renderPublicArticles();
+        }
+
+        function renderPublicArticles() {
+            const grid = document.getElementById('public-articles-grid');
+            let list = db.articles;
+            if (activeArticleTopic !== 'ALL') {
+                list = list.filter(a => a.topic === activeArticleTopic);
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">Belum ada artikel pada topik ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(art => `
+                <article class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 hover:shadow-lg transition flex flex-col group">
+                    <div class="h-48 overflow-hidden relative bg-slate-200">
+                        <img src="${art.image || 'https://placehold.co/800x450/216b41/ffffff?text=Artikel+Pertanian'}" 
+                             alt="${art.title}" loading="lazy"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-white/95 text-agri-800 text-xs font-bold shadow-sm">
+                            ${art.topic || 'Edukasi Pertanian'}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-agri-600"></i>
+                                <span>${art.date}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 line-clamp-2 group-hover:text-agri-800 transition">
+                                ${art.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">
+                                ${art.summary}
+                            </p>
+                        </div>
+                        <button onclick="openArticleDetailModal('${art.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-agri-800 hover:text-agri-600 pt-2">
+                            <span>Baca Selengkapnya</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openArticleDetailModal(artId) {
+            const art = db.articles.find(a => a.id === artId);
+            if (!art) return;
+            const modal = document.getElementById('public-detail-modal');
+            const content = document.getElementById('public-modal-content');
+            content.innerHTML = `
+                <div class="relative h-64 bg-slate-200">
+                    <img src="${art.image || 'https://placehold.co/800x450/216b41/ffffff?text=Artikel+Pertanian'}" alt="${art.title}" class="w-full h-full object-cover">
+                    <button onclick="closePublicModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/75 text-white hover:bg-slate-900 flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-6 sm:p-8 space-y-4">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="px-3 py-1 rounded-lg bg-agri-100 text-agri-800 font-bold">${art.topic}</span>
+                        <span class="text-slate-500">${art.date}</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 leading-snug">${art.title}</h3>
+                    <div class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line pt-2 border-t border-slate-100">
+                        ${art.content || art.summary}
+                    </div>
+                    <div class="pt-4">
+                        <button onclick="closePublicModal()" class="w-full py-3 rounded-xl bg-agri-800 text-white font-bold text-sm">Tutup Artikel</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function filterPublicGallery(cat) {
+            activeGalleryCategory = cat;
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                if ((cat === 'ALL' && btn.textContent.includes('Semua')) || btn.textContent.trim() === cat) {
+                    btn.className = 'gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-agri-950';
+                } else {
+                    btn.className = 'gallery-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20';
+                }
+            });
+            renderPublicGallery();
+        }
+
+        function renderPublicGallery() {
+            const grid = document.getElementById('public-gallery-grid');
+            let list = db.galleries;
+            if (activeGalleryCategory !== 'ALL') {
+                list = list.filter(g => g.category === activeGalleryCategory);
+            }
+            if (list.length === 0) {
+                grid.innerHTML = `<p class="text-agri-300 text-sm">Belum ada foto pada kategori galeri ini.</p>`;
+                return;
+            }
+            grid.innerHTML = list.map(item => `
+                <div class="masonry-item relative rounded-2xl overflow-hidden group bg-agri-900 border border-agri-800 shadow-lg">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="p-4 bg-gradient-to-t from-agri-950 via-agri-950/90 to-agri-900/70">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400">${item.category}</span>
+                        <h4 class="font-display font-bold text-sm text-white mt-0.5">${item.title}</h4>
+                        ${item.caption ? `<p class="text-xs text-agri-200 mt-1">${item.caption}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function closePublicModal() {
+            document.getElementById('public-detail-modal').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // =====================================================================
+        // ROUTING & AUTHENTICATION (/admin/login & PROTECTED DASHBOARD)
+        // =====================================================================
+        function openAdminRoute() {
+            window.history.pushState({}, '', '#admin/login');
+            document.getElementById('public-app').classList.add('hidden');
+            if (currentSession && currentSession.authenticated) {
+                showAdminDashboard();
+            } else {
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+                document.getElementById('admin-login-view').classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function closeAdminRoute() {
+            window.history.pushState({}, '', '#beranda');
+            document.getElementById('admin-login-view').classList.add('hidden');
+            document.getElementById('admin-dashboard-view').classList.add('hidden');
+            document.getElementById('public-app').classList.remove('hidden');
+            renderPublicWebsite();
+        }
+
+        function toggleResetPasswordForm(showReset) {
+            document.getElementById('login-form-container').classList.toggle('hidden', showReset);
+            document.getElementById('reset-form-container').classList.toggle('hidden', !showReset);
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+
+            // 1. Jika Supabase Auth dikonfigurasi, coba autentikasi via Supabase terlebih dahulu
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                    if (!error && data.user) {
+                        currentSession = { authenticated: true, email: data.user.email, provider: 'supabase' };
+                        localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+                        saveDatabase('Login administrator melalui Supabase Auth');
+                        showAdminDashboard();
+                        showToast('Berhasil masuk melalui Supabase Auth!');
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Fallback ke autentikasi lokal:', err);
+                }
+            }
+
+            // 2. Autentikasi Administrator Terdaftar
+            const adminExists = db.administrators.some(a => a.email.toLowerCase() === email);
+            if (adminExists && password === 'TerangTani2026!') {
+                currentSession = { authenticated: true, email, provider: 'local_secure' };
+                localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
+                saveDatabase('Administrator masuk ke sistem');
+                showAdminDashboard();
+                showToast('Selamat datang kembali di Dashboard Administrator!');
+            } else {
+                showToast('Email atau password administrator tidak valid.', 'error');
+            }
+        }
+
+        async function handleResetPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('reset-email').value.trim().toLowerCase();
+            const adminExists = db.administrators.some(a => a.email.toLowerCase() === email);
+            if (!adminExists) {
+                showToast('Email tidak terdaftar sebagai administrator Kios Terang Tani.', 'error');
+                return;
+            }
+            if (supabaseClient) {
+                await supabaseClient.auth.resetPasswordForEmail(email);
+            }
+            showToast(`Tautan verifikasi reset password telah dikirim ke ${email}.`);
+            toggleResetPasswordForm(false);
+        }
+
+        function handleAdminLogout() {
+            if (supabaseClient) {
+                supabaseClient.auth.signOut().catch(() => {});
+            }
+            saveDatabase('Administrator logout dari sistem');
+            currentSession = null;
+            localStorage.removeItem(SESSION_KEY);
+            showToast('Anda telah keluar dari Dashboard Administrator.');
+            closeAdminRoute();
+        }
+
+        function showAdminDashboard() {
+            // Proteksi halaman administrator
+            if (!currentSession || !currentSession.authenticated) {
+                openAdminRoute();
+                return;
+            }
+            document.getElementById('admin-login-view').classList.add('hidden');
+            document.getElementById('public-app').classList.add('hidden');
+            document.getElementById('admin-dashboard-view').classList.remove('hidden');
+            switchAdminTab(currentAdminTab || 'dashboard');
+        }
+
+        function toggleAdminSidebar() {
+            document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
+        }
+
+        // =====================================================================
+        // DASHBOARD ADMINISTRATOR: 13 MENU RENDERER & CRUD HANDLERS
+        // =====================================================================
+        function switchAdminTab(tab) {
+            if (!currentSession || !currentSession.authenticated) {
+                openAdminRoute();
+                return;
+            }
+            currentAdminTab = tab;
+
+            // Update active menu styling
+            document.querySelectorAll('.admin-nav-item').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold bg-agri-800 text-gold-400';
+                } else {
+                    btn.className = 'admin-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-agri-100 hover:bg-agri-900';
+                }
+            });
+
+            // Close mobile sidebar after click
+            if (window.innerWidth < 1024) {
+                document.getElementById('admin-sidebar').classList.add('-translate-x-full');
+            }
+
+            const area = document.getElementById('admin-content-area');
+            const titleEl = document.getElementById('admin-topbar-title');
+
+            switch (tab) {
+                case 'dashboard':
+                    titleEl.textContent = '1. Dashboard Utama';
+                    renderAdminDashboardHome(area);
+                    break;
+                case 'products':
+                    titleEl.textContent = '2. Kelola Produk Pupuk';
+                    renderAdminProducts(area);
+                    break;
+                case 'categories':
+                    titleEl.textContent = '3. Kategori Produk';
+                    renderAdminCategories(area);
+                    break;
+                case 'articles':
+                    titleEl.textContent = '4. Artikel & Informasi Pertanian';
+                    renderAdminArticles(area);
+                    break;
+                case 'galleries':
+                    titleEl.textContent = '5. Galeri Foto';
+                    renderAdminGalleries(area);
+                    break;
+                case 'profile':
+                    titleEl.textContent = '6. Profil Toko';
+                    renderAdminProfile(area);
+                    break;
+                case 'contact':
+                    titleEl.textContent = '7. Kontak & WhatsApp';
+                    renderAdminContact(area);
+                    break;
+                case 'maps':
+                    titleEl.textContent = '8. Google Maps';
+                    renderAdminMaps(area);
+                    break;
+                case 'social':
+                    titleEl.textContent = '9. Media Sosial';
+                    renderAdminSocial(area);
+                    break;
+                case 'settings':
+                    titleEl.textContent = '10. Pengaturan Website & Banner';
+                    renderAdminSettings(area);
+                    break;
+                case 'database':
+                    titleEl.textContent = '11. Pengaturan Database & Sinkronisasi Google Sheets';
+                    renderAdminDatabase(area);
+                    break;
+                case 'admins':
+                    titleEl.textContent = '12. Manajemen Administrator';
+                    renderAdminUsers(area);
+                    break;
+            }
+            lucide.createIcons();
+        }
+
+        // 1. DASHBOARD UTAMA
+        function renderAdminDashboardHome(area) {
+            const latestProducts = db.products.slice(0, 5);
+            const recentLogs = db.activity_logs.slice(0, 8);
+
+            area.innerHTML = `
+                <!-- Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-slate-500">Jumlah Produk</span>
+                            <p class="font-display font-extrabold text-3xl text-agri-900 mt-1">${db.products.length}</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-agri-50 text-agri-700 flex items-center justify-center"><i data-lucide="package" class="w-6 h-6"></i></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-slate-500">Jumlah Kategori</span>
+                            <p class="font-display font-extrabold text-3xl text-agri-900 mt-1">${db.categories.length}</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="tags" class="w-6 h-6"></i></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-slate-500">Jumlah Artikel</span>
+                            <p class="font-display font-extrabold text-3xl text-agri-900 mt-1">${db.articles.length}</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="file-text" class="w-6 h-6"></i></div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase text-slate-500">Jumlah Foto Galeri</span>
+                            <p class="font-display font-extrabold text-3xl text-agri-900 mt-1">${db.galleries.length}</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="images" class="w-6 h-6"></i></div>
+                    </div>
+                </div>
+
+                <!-- Two Columns: Produk Terbaru & Aktivitas Admin -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-slate-900">Produk Terbaru di Katalog</h3>
+                            <button onclick="switchAdminTab('products')" class="text-xs font-bold text-agri-700 hover:underline">Kelola Semua →</button>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            ${latestProducts.map(p => {
+                                const cat = db.categories.find(c => c.id === p.category_id);
+                                return `
+                                    <div class="py-3 flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <img src="${p.image || 'https://placehold.co/100x100/1d5536/fff?text=Pupuk'}" class="w-11 h-11 rounded-xl object-cover shrink-0 bg-slate-100">
+                                            <div class="min-w-0">
+                                                <p class="font-semibold text-sm text-slate-900 truncate">${p.name}</p>
+                                                <p class="text-xs text-slate-500">${cat ? cat.name : 'Umum'} • Kemasan: ${p.weight || '-'}</p>
+                                            </div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${p.available ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                            ${p.available ? 'Tersedia' : 'Kosong'}
+                                        </span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+                        <h3 class="font-display font-bold text-base text-slate-900 mb-4">Log Aktivitas Administrator</h3>
+                        <div class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            ${recentLogs.map(log => `
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                                    <p class="font-semibold text-slate-800">${log.action}</p>
+                                    <div class="flex items-center justify-between text-slate-400 mt-1">
+                                        <span>${log.user}</span>
+                                        <span>${log.timestamp}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 2. KELOLA PRODUK (Tambah, Upload Foto Perangkat, Edit, Hapus, Status, Visibilitas)
+        let editingProductId = null;
+        function renderAdminProducts(area) {
+            const editingProd = editingProductId ? db.products.find(p => p.id === editingProductId) : null;
+
+            area.innerHTML = `
+                <!-- Form Tambah / Edit Produk -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-display font-bold text-base text-slate-900">
+                            ${editingProd ? 'Edit Data Produk Pupuk' : 'Tambah Produk Pupuk Baru'}
+                        </h3>
+                        ${editingProd ? `<button onclick="cancelEditProduct()" class="text-xs font-semibold text-rose-600 hover:underline">Batal Edit</button>` : ''}
+                    </div>
+
+                    <form onsubmit="saveProductForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pupuk / Produk *</label>
+                            <input type="text" id="prod-name" required value="${editingProd ? editingProd.name : ''}"
+                                   placeholder="Masukkan nama produk pupuk..."
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Produk *</label>
+                            <select id="prod-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                ${db.categories.map(c => `<option value="${c.id}" ${editingProd && editingProd.category_id === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Berat / Ukuran Kemasan</label>
+                            <input type="text" id="prod-weight" value="${editingProd ? editingProd.weight : ''}"
+                                   placeholder="Contoh: 50 Kg / 1 Liter"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Harga (Opsional)</label>
+                            <input type="text" id="prod-price" value="${editingProd ? editingProd.price : ''}"
+                                   placeholder="Kosongkan jika harga tidak ditampilkan"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Produk</label>
+                            <textarea id="prod-desc" rows="3" placeholder="Tuliskan kegunaan, kandungan, atau aturan pakai sesuai kemasan resmi..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">${editingProd ? editingProd.description : ''}</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Unggah Foto Produk dari Perangkat (HP / Komputer)</label>
+                            <input type="file" id="prod-image-file" accept="image/*"
+                                   class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-agri-100 file:text-agri-800 hover:file:bg-agri-200">
+                            <p class="text-[11px] text-slate-400 mt-1">Otomatis dikonversi ke format WebP ringan tanpa perlu memasukkan URL.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-6 pt-4">
+                            <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="prod-available" ${!editingProd || editingProd.available ? 'checked' : ''} class="w-4 h-4 rounded text-agri-700">
+                                <span>Stok Tersedia</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="prod-visible" ${!editingProd || editingProd.visible !== false ? 'checked' : ''} class="w-4 h-4 rounded text-agri-700">
+                                <span>Tampilkan di Website Pengunjung</span>
+                            </label>
+                        </div>
+
+                        <div class="md:col-span-2 pt-2">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm shadow transition">
+                                ${editingProd ? 'Simpan Perubahan Produk' : '+ Simpan Produk ke Katalog'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabel Daftar Produk -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="font-display font-bold text-base text-slate-900">Daftar Semua Produk (${db.products.length})</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3">Produk</th>
+                                    <th class="px-4 py-3">Kategori</th>
+                                    <th class="px-4 py-3">Kemasan / Harga</th>
+                                    <th class="px-4 py-3">Status</th>
+                                    <th class="px-4 py-3">Visibilitas</th>
+                                    <th class="px-4 py-3 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${db.products.map(p => {
+                                    const cat = db.categories.find(c => c.id === p.category_id);
+                                    return `
+                                        <tr class="hover:bg-slate-50/80">
+                                            <td class="px-4 py-3">
+                                                <div class="flex items-center gap-3">
+                                                    <img src="${p.image || 'https://placehold.co/80x80/1d5536/fff?text=Pupuk'}" class="w-11 h-11 rounded-xl object-cover bg-slate-100 shrink-0">
+                                                    <span class="font-semibold text-slate-900">${p.name}</span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 text-xs font-medium text-slate-600">${cat ? cat.name : '-'}</td>
+                                            <td class="px-4 py-3 text-xs">
+                                                <span class="block font-semibold">${p.weight || '-'}</span>
+                                                <span class="text-slate-500">${p.price || 'Harga disembunyikan'}</span>
+                                            </td>
+                                            <td class="px-4 py-3">
+                                                <button onclick="toggleProductAvailability('${p.id}')" class="px-2.5 py-1 rounded-full text-xs font-bold ${p.available ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                                    ${p.available ? 'Tersedia' : 'Kosong'}
+                                                </button>
+                                            </td>
+                                            <td class="px-4 py-3">
+                                                <button onclick="toggleProductVisibility('${p.id}')" class="px-2.5 py-1 rounded-full text-xs font-bold ${p.visible !== false ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-700'}">
+                                                    ${p.visible !== false ? 'Ditampilkan' : 'Disembunyikan'}
+                                                </button>
+                                            </td>
+                                            <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                                                <button onclick="startEditProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold">Edit</button>
+                                                <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-bold">Hapus</button>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function saveProductForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('prod-name').value.trim();
+            const category_id = document.getElementById('prod-category').value;
+            const weight = document.getElementById('prod-weight').value.trim();
+            const price = document.getElementById('prod-price').value.trim();
+            const description = document.getElementById('prod-desc').value.trim();
+            const available = document.getElementById('prod-available').checked;
+            const visible = document.getElementById('prod-visible').checked;
+            const fileInput = document.getElementById('prod-image-file');
+
+            let imageBase64 = editingProductId ? (db.products.find(p => p.id === editingProductId)?.image || '') : '';
+            if (fileInput.files && fileInput.files[0]) {
+                try {
+                    imageBase64 = await processImageUpload(fileInput.files[0], 900, 0.8);
+                } catch (err) {
+                    showToast(err.message, 'error');
+                    return;
+                }
+            }
+
+            if (editingProductId) {
+                const idx = db.products.findIndex(p => p.id === editingProductId);
+                if (idx !== -1) {
+                    db.products[idx] = { ...db.products[idx], name, category_id, weight, price, description, available, visible, image: imageBase64 };
+                }
+                editingProductId = null;
+                saveDatabase(`Memperbarui produk: ${name}`);
+                showToast('Perubahan produk berhasil disimpan!');
+            } else {
+                db.products.unshift({
+                    id: 'prod-' + Date.now(),
+                    name, category_id, weight, price, description, available, visible,
+                    image: imageBase64,
+                    created_at: new Date().toISOString()
+                });
+                saveDatabase(`Menambahkan produk baru: ${name}`);
+                showToast('Produk baru berhasil ditambahkan ke katalog!');
+            }
+            renderAdminProducts(document.getElementById('admin-content-area'));
+        }
+
+        function startEditProduct(id) {
+            editingProductId = id;
+            renderAdminProducts(document.getElementById('admin-content-area'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditProduct() {
+            editingProductId = null;
+            renderAdminProducts(document.getElementById('admin-content-area'));
+        }
+
+        function toggleProductAvailability(id) {
+            const p = db.products.find(x => x.id === id);
+            if (!p) return;
+            p.available = !p.available;
+            saveDatabase(`Mengubah ketersediaan produk ${p.name} menjadi ${p.available ? 'Tersedia' : 'Kosong'}`);
+            renderAdminProducts(document.getElementById('admin-content-area'));
+        }
+
+        function toggleProductVisibility(id) {
+            const p = db.products.find(x => x.id === id);
+            if (!p) return;
+            p.visible = p.visible === false ? true : false;
+            saveDatabase(`Mengubah visibilitas produk ${p.name}`);
+            renderAdminProducts(document.getElementById('admin-content-area'));
+        }
+
+        function deleteProduct(id) {
+            const p = db.products.find(x => x.id === id);
+            db.products = db.products.filter(x => x.id !== id);
+            saveDatabase(`Menghapus produk: ${p ? p.name : id}`);
+            showToast('Produk berhasil dihapus dari database.');
+            renderAdminProducts(document.getElementById('admin-content-area'));
+        }
+
+        // 3. KATEGORI PRODUK
+        function renderAdminCategories(area) {
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-4">Tambah Kategori Produk Baru</h3>
+                    <form onsubmit="addCategoryForm(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-4">
+                            <input type="text" id="cat-name" required placeholder="Nama Kategori (misal: Pupuk Hayati)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="md:col-span-6">
+                            <input type="text" id="cat-desc" placeholder="Deskripsi singkat kategori..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-bold text-sm">+ Tambah</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm divide-y divide-slate-100">
+                    ${db.categories.map(c => `
+                        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-slate-900">${c.name}</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">${c.description || '-'}</p>
+                            </div>
+                            <button onclick="deleteCategory('${c.id}')" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-bold">Hapus Kategori</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function addCategoryForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('cat-name').value.trim();
+            const description = document.getElementById('cat-desc').value.trim();
+            db.categories.push({ id: 'cat-' + Date.now(), name, description });
+            saveDatabase(`Menambahkan kategori produk: ${name}`);
+            showToast('Kategori baru berhasil ditambahkan!');
+            renderAdminCategories(document.getElementById('admin-content-area'));
+        }
+
+        function deleteCategory(id) {
+            db.categories = db.categories.filter(c => c.id !== id);
+            saveDatabase('Menghapus kategori produk');
+            showToast('Kategori dihapus.');
+            renderAdminCategories(document.getElementById('admin-content-area'));
+        }
+
+        // 4. ARTIKEL & INFORMASI PERTANIAN
+        let editingArticleId = null;
+        function renderAdminArticles(area) {
+            const art = editingArticleId ? db.articles.find(a => a.id === editingArticleId) : null;
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display font-bold text-base text-slate-900">${art ? 'Edit Artikel Pertanian' : 'Tulis & Terbitkan Artikel Baru'}</h3>
+                        ${art ? `<button onclick="editingArticleId=null; renderAdminArticles(document.getElementById('admin-content-area'))" class="text-xs text-rose-600 font-bold">Batal Edit</button>` : ''}
+                    </div>
+                    <form onsubmit="saveArticleForm(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Artikel *</label>
+                                <input type="text" id="art-title" required value="${art ? art.title : ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Topik Artikel</label>
+                                <select id="art-topic" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                    <option ${art && art.topic === 'Tips Pemupukan' ? 'selected' : ''}>Tips Pemupukan</option>
+                                    <option ${art && art.topic === 'Budidaya Tanaman' ? 'selected' : ''}>Budidaya Tanaman</option>
+                                    <option ${art && art.topic === 'Berita Pertanian' ? 'selected' : ''}>Berita Pertanian</option>
+                                    <option ${art && art.topic === 'Informasi Pupuk' ? 'selected' : ''}>Informasi Pupuk</option>
+                                    <option ${art && art.topic === 'Edukasi Pertanian' ? 'selected' : ''}>Edukasi Pertanian</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Singkat *</label>
+                            <textarea id="art-summary" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">${art ? art.summary : ''}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Isi Artikel Lengkap *</label>
+                            <textarea id="art-content" rows="5" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">${art ? art.content : ''}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Unggah Foto Artikel dari Perangkat</label>
+                            <input type="file" id="art-image-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-agri-100 file:text-agri-800">
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm">
+                            ${art ? 'Simpan Perubahan Artikel' : 'Terbitkan Artikel'}
+                        </button>
+                    </form>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${db.articles.map(a => `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] font-bold text-agri-700 bg-agri-50 px-2.5 py-1 rounded-lg">${a.topic} • ${a.date}</span>
+                                <h4 class="font-display font-bold text-base text-slate-900 mt-2">${a.title}</h4>
+                                <p class="text-xs text-slate-500 mt-1 line-clamp-2">${a.summary}</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editingArticleId='${a.id}'; renderAdminArticles(document.getElementById('admin-content-area')); window.scrollTo({top:0,behavior:'smooth'});" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Edit</button>
+                                <button onclick="deleteArticle('${a.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        async function saveArticleForm(e) {
+            e.preventDefault();
+            const title = document.getElementById('art-title').value.trim();
+            const topic = document.getElementById('art-topic').value;
+            const summary = document.getElementById('art-summary').value.trim();
+            const content = document.getElementById('art-content').value.trim();
+            const fileInput = document.getElementById('art-image-file');
+
+            let image = editingArticleId ? (db.articles.find(a => a.id === editingArticleId)?.image || '') : '';
+            if (fileInput.files && fileInput.files[0]) {
+                try {
+                    image = await processImageUpload(fileInput.files[0], 1000, 0.8);
+                } catch (err) {
+                    showToast(err.message, 'error');
+                    return;
+                }
+            }
+
+            if (editingArticleId) {
+                const idx = db.articles.findIndex(a => a.id === editingArticleId);
+                if (idx !== -1) db.articles[idx] = { ...db.articles[idx], title, topic, summary, content, image };
+                editingArticleId = null;
+                saveDatabase(`Memperbarui artikel: ${title}`);
+                showToast('Artikel berhasil diperbarui!');
+            } else {
+                db.articles.unshift({
+                    id: 'art-' + Date.now(),
+                    title, topic, summary, content, image,
+                    date: new Date().toISOString().split('T')[0]
+                });
+                saveDatabase(`Menerbitkan artikel baru: ${title}`);
+                showToast('Artikel baru berhasil diterbitkan!');
+            }
+            renderAdminArticles(document.getElementById('admin-content-area'));
+        }
+
+        function deleteArticle(id) {
+            db.articles = db.articles.filter(a => a.id !== id);
+            saveDatabase('Menghapus artikel pertanian');
+            showToast('Artikel dihapus.');
+            renderAdminArticles(document.getElementById('admin-content-area'));
+        }
+
+        // 5. GALERI FOTO (Upload Langsung dari Perangkat)
+        function renderAdminGalleries(area) {
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-4">Unggah Foto Galeri dari Perangkat</h3>
+                    <form onsubmit="saveGalleryForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Foto *</label>
+                            <input type="text" id="gal-title" required placeholder="Contoh: Aktivitas Pelayanan Kios" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Galeri</label>
+                            <select id="gal-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option>Foto Toko</option>
+                                <option>Produk Pupuk</option>
+                                <option>Pelayanan & Pertanian</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Pilih File Foto dari HP / Komputer *</label>
+                            <input type="file" id="gal-image-file" accept="image/*" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-agri-100 file:text-agri-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Singkat</label>
+                            <input type="text" id="gal-caption" placeholder="Deskripsi singkat dokumentasi..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm">+ Unggah ke Galeri</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${db.galleries.map(g => `
+                        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                            <img src="${g.image}" class="w-full h-48 object-cover">
+                            <div class="p-4 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[10px] font-bold text-agri-700 uppercase">${g.category}</span>
+                                    <h4 class="font-bold text-sm text-slate-900">${g.title}</h4>
+                                </div>
+                                <button onclick="deleteGallery('${g.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        async function saveGalleryForm(e) {
+            e.preventDefault();
+            const title = document.getElementById('gal-title').value.trim();
+            const category = document.getElementById('gal-category').value;
+            const caption = document.getElementById('gal-caption').value.trim();
+            const fileInput = document.getElementById('gal-image-file');
+
+            try {
+                const image = await processImageUpload(fileInput.files[0], 1000, 0.8);
+                db.galleries.unshift({ id: 'gal-' + Date.now(), title, category, caption, image });
+                saveDatabase(`Mengunggah foto galeri: ${title}`);
+                showToast('Foto berhasil diunggah ke galeri!');
+                renderAdminGalleries(document.getElementById('admin-content-area'));
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function deleteGallery(id) {
+            db.galleries = db.galleries.filter(g => g.id !== id);
+            saveDatabase('Menghapus foto galeri');
+            showToast('Foto galeri dihapus.');
+            renderAdminGalleries(document.getElementById('admin-content-area'));
+        }
+
+        // 6. PROFIL TOKO
+        function renderAdminProfile(area) {
+            const s = db.store_settings;
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 max-w-3xl">
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-4">Pengaturan Profil & Deskripsi Kios Terang Tani</h3>
+                    <form onsubmit="saveProfileForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Judul Section Tentang Kami</label>
+                            <input type="text" id="prof-about-title" value="${s.about_title}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Profil Kios</label>
+                            <textarea id="prof-about-desc" rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">${s.about_description}</textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm">Simpan Profil Toko</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function saveProfileForm(e) {
+            e.preventDefault();
+            db.store_settings.about_title = document.getElementById('prof-about-title').value.trim();
+            db.store_settings.about_description = document.getElementById('prof-about-desc').value.trim();
+            saveDatabase('Memperbarui profil toko');
+            showToast('Profil Kios Terang Tani berhasil diperbarui!');
+        }
+
+        // 7. KONTAK & WHATSAPP
+        function renderAdminContact(area) {
+            const c = db.contact_information;
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 max-w-3xl">
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-4">Pengaturan Alamat, Telepon & WhatsApp</h3>
+                    <form onsubmit="saveContactForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap Kios</label>
+                            <textarea id="cnt-address" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">${c.address}</textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Telepon</label>
+                                <input type="text" id="cnt-phone" value="${c.phone}" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp (Pesan Produk & Chat)</label>
+                                <input type="text" id="cnt-wa" value="${c.whatsapp}" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jam Operasional</label>
+                            <input type="text" id="cnt-hours" value="${c.operational_hours}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm">Simpan Informasi Kontak</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function saveContactForm(e) {
+            e.preventDefault();
+            db.contact_information.address = document.getElementById('cnt-address').value.trim();
+            db.contact_information.phone = document.getElementById('cnt-phone').value.trim();
+            db.contact_information.whatsapp = document.getElementById('cnt-wa').value.trim();
+            db.contact_information.operational_hours = document.getElementById('cnt-hours').value.trim();
+            saveDatabase('Memperbarui informasi kontak dan WhatsApp');
+            showToast('Kontak & WhatsApp berhasil disimpan!');
+        }
+
+        // 8. GOOGLE MAPS
+        function renderAdminMaps(area) {
+            const c = db.contact_information;
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 max-w-3xl space-y-5">
+                    <h3 class="font-display font-bold text-base text-slate-900">Integrasi Lokasi Google Maps</h3>
+                    <form onsubmit="saveMapsForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tautan Google Maps (Tombol Petunjuk Lokasi)</label>
+                            <input type="url" id="map-short-url" value="${c.maps_short_url}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">URL Embed Iframe Google Maps</label>
+                            <input type="url" id="map-embed-url" value="${c.maps_embed_url}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm">Simpan Lokasi Maps</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function saveMapsForm(e) {
+            e.preventDefault();
+            db.contact_information.maps_short_url = document.getElementById('map-short-url').value.trim();
+            db.contact_information.maps_embed_url = document.getElementById('map-embed-url').value.trim();
+            saveDatabase('Memperbarui lokasi Google Maps');
+            showToast('Konfigurasi Google Maps berhasil disimpan!');
+        }
+
+        // 9. MEDIA SOSIAL
+        function renderAdminSocial(area) {
+            const soc = db.social_media;
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 max-w-3xl">
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-2">Pengaturan Tautan Media Sosial</h3>
+                    <p class="text-xs text-slate-500 mb-5">Ikon media sosial di footer hanya akan ditampilkan jika tautan di bawah ini telah diisi.</p>
+                    <form onsubmit="saveSocialForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Link Halaman Facebook</label>
+                            <input type="url" id="soc-fb" value="${soc.facebook}" placeholder="https://facebook.com/..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Link Profil Instagram</label>
+                            <input type="url" id="soc-ig" value="${soc.instagram}" placeholder="https://instagram.com/..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm">Simpan Media Sosial</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        function saveSocialForm(e) {
+            e.preventDefault();
+            db.social_media.facebook = document.getElementById('soc-fb').value.trim();
+            db.social_media.instagram = document.getElementById('soc-ig').value.trim();
+            saveDatabase('Memperbarui tautan media sosial');
+            showToast('Tautan media sosial berhasil diperbarui!');
+        }
+
+        // 10. PENGATURAN WEBSITE & BANNER UTAMA (Termasuk Upload Banner Utama)
+        function renderAdminSettings(area) {
+            const s = db.store_settings;
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 max-w-3xl">
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-4">Pengaturan Identitas, Banner Hero & SEO</h3>
+                    <form onsubmit="saveWebsiteSettingsForm(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Toko / Usaha</label>
+                                <input type="text" id="set-store-name" value="${s.store_name}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Utama Hero</label>
+                                <input type="text" id="set-hero-title" value="${s.hero_title}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Slogan / Tagline Utama</label>
+                            <input type="text" id="set-tagline" value="${s.tagline}" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Halaman Utama</label>
+                            <textarea id="set-hero-desc" rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">${s.hero_description}</textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Unggah Foto Banner Utama (Hero)</label>
+                                <input type="file" id="set-hero-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-agri-100 file:text-agri-800">
+                                <p class="text-[11px] text-slate-400 mt-1">Gunakan fitur ini untuk mengganti foto banner Google Drive dari perangkat.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Unggah Logo Toko (Opsional)</label>
+                                <input type="file" id="set-logo-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-agri-100 file:text-agri-800">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 space-y-3">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-agri-800">Optimasi Mesin Pencari (SEO)</h4>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">SEO Meta Title</label>
+                                <input type="text" id="set-seo-title" value="${s.seo_title}" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">SEO Meta Description</label>
+                                <textarea id="set-seo-desc" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">${s.seo_description}</textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-agri-800 hover:bg-agri-900 text-white font-display font-bold text-sm">Simpan Semua Pengaturan Website</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        async function saveWebsiteSettingsForm(e) {
+            e.preventDefault();
+            db.store_settings.store_name = document.getElementById('set-store-name').value.trim();
+            db.store_settings.hero_title = document.getElementById('set-hero-title').value.trim();
+            db.store_settings.tagline = document.getElementById('set-tagline').value.trim();
+            db.store_settings.hero_description = document.getElementById('set-hero-desc').value.trim();
+            db.store_settings.seo_title = document.getElementById('set-seo-title').value.trim();
+            db.store_settings.seo_description = document.getElementById('set-seo-desc').value.trim();
+
+            const heroFile = document.getElementById('set-hero-file');
+            const logoFile = document.getElementById('set-logo-file');
+
+            try {
+                if (heroFile.files && heroFile.files[0]) {
+                    db.store_settings.hero_image = await processImageUpload(heroFile.files[0], 1600, 0.82);
+                }
+                if (logoFile.files && logoFile.files[0]) {
+                    db.store_settings.logo_image = await processImageUpload(logoFile.files[0], 400, 0.85);
+                }
+            } catch (err) {
+                showToast(err.message, 'error');
+                return;
+            }
+
+            saveDatabase('Memperbarui pengaturan tampilan dan banner website');
+            showToast('Pengaturan website berhasil disimpan dan langsung diperbarui!');
+        }
+
+        // 11. PENGATURAN DATABASE (Supabase PostgreSQL + RLS + Sinkronisasi Google Sheets)
+        function renderAdminDatabase(area) {
+            const cfg = db.integration_config;
+            const sqlSchema = `-- SKEMA DATABASE POSTGRESQL & ROW LEVEL SECURITY (SUPABASE)
+CREATE TABLE IF NOT EXISTS categories (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  category_id TEXT REFERENCES categories(id),
+  description TEXT,
+  weight TEXT,
+  price TEXT,
+  available BOOLEAN DEFAULT TRUE,
+  visible BOOLEAN DEFAULT TRUE,
+  image TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS articles (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  topic TEXT,
+  date DATE,
+  summary TEXT,
+  content TEXT,
+  image TEXT
+);
+
+CREATE TABLE IF NOT EXISTS galleries (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  category TEXT,
+  caption TEXT,
+  image TEXT
+);
+
+CREATE TABLE IF NOT EXISTS store_settings (
+  id INT PRIMARY KEY DEFAULT 1,
+  payload JSONB NOT NULL
+);
+
+-- AKTIFKAN ROW LEVEL SECURITY (RLS)
+ALTER TABLE products ENABLE ROW LEVEL SECURITY;
+ALTER TABLE categories ENABLE ROW LEVEL SECURITY;
+ALTER TABLE articles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE galleries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE store_settings ENABLE ROW LEVEL SECURITY;
+
+-- KEBIJAKAN BACA PUBLIK & TULIS HANYA ADMINISTRATOR TERAUTENTIKASI
+CREATE POLICY "Public Read Products" ON products FOR SELECT USING (visible = true);
+CREATE POLICY "Admin Full Access Products" ON products FOR ALL USING (auth.role() = 'authenticated');`;
+
+            area.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Sinkronisasi Google Sheets -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2.5 rounded-xl bg-emerald-100 text-emerald-800"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-base text-slate-900">Sinkronisasi Referensi Google Sheets</h3>
+                                <p class="text-xs text-slate-500">ID Spreadsheet: ${cfg.google_sheet_id}</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Mengambil data referensi produk awal dari Google Sheets tanpa mengekspos kredensial rahasia di sisi klien, lalu menyimpannya ke database utama.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="syncFromGoogleSheets()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-2">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                <span>Sinkronisasi dari Google Sheets</span>
+                            </button>
+                            <button onclick="exportDatabaseJSON()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Backup Database (JSON)</span>
+                            </button>
+                        </div>
+                        ${cfg.last_sync ? `<p class="text-[11px] text-emerald-700 font-semibold">Sinkronisasi terakhir: ${cfg.last_sync}</p>` : ''}
+                    </div>
+
+                    <!-- Koneksi Supabase Backend -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2.5 rounded-xl bg-agri-100 text-agri-800"><i data-lucide="database" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-base text-slate-900">Koneksi Backend Supabase</h3>
+                                <p class="text-xs text-slate-500">PostgreSQL + Auth + Storage RLS</p>
+                            </div>
+                        </div>
+                        <form onsubmit="saveSupabaseConfig(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Project URL</label>
+                                <input type="url" id="sb-url" value="${cfg.supabase_url}" placeholder="https://xxxx.supabase.co" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Public Anon Key</label>
+                                <input type="text" id="sb-key" value="${cfg.supabase_anon_key}" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs">
+                            </div>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-agri-800 text-white text-xs font-bold">Hubungkan Supabase</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SQL Schema & RLS Viewer -->
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold text-sm text-gold-400">Skema SQL PostgreSQL & Kebijakan Row Level Security (RLS)</h4>
+                        <button onclick="copySQLSchema()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Salin SQL</button>
+                    </div>
+                    <pre id="sql-schema-code" class="text-xs font-mono text-emerald-300 overflow-x-auto p-4 rounded-xl bg-slate-950 border border-slate-800">${sqlSchema}</pre>
+                </div>
+            `;
+        }
+
+        async function syncFromGoogleSheets() {
+            const sheetId = db.integration_config.google_sheet_id;
+            const csvUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv`;
+            showToast('Menghubungkan ke Google Sheets...', 'warning');
+
+            try {
+                const res = await fetch(csvUrl);
+                if (!res.ok) throw new Error('Spreadsheet memerlukan izin akses atau sedang offline.');
+                const text = await res.text();
+                const rows = text.split('\n').map(r => r.split(',').map(cell => cell.replace(/^"|"$/g, '').trim())).filter(r => r[0]);
+                
+                if (rows.length > 1) {
+                    let importedCount = 0;
+                    for (let i = 1; i < rows.length; i++) {
+                        const [nama, kategori, deskripsi, berat, harga] = rows[i];
+                        if (!nama) continue;
+                        let catObj = db.categories.find(c => c.name.toLowerCase() === (kategori || '').toLowerCase());
+                        if (!catObj && kategori) {
+                            catObj = { id: 'cat-' + Date.now() + i, name: kategori, description: 'Kategori dari sinkronisasi spreadsheet' };
+                            db.categories.push(catObj);
+                        }
+                        const exists = db.products.some(p => p.name.toLowerCase() === nama.toLowerCase());
+                        if (!exists) {
+                            db.products.unshift({
+                                id: 'prod-gs-' + Date.now() + i,
+                                name: nama,
+                                category_id: catObj ? catObj.id : (db.categories[0]?.id || 'cat-1'),
+                                description: deskripsi || '',
+                                weight: berat || '',
+                                price: harga || '',
+                                available: true,
+                                visible: true,
+                                image: '',
+                                created_at: new Date().toISOString()
+                            });
+                            importedCount++;
+                        }
+                    }
+                    db.integration_config.last_sync = new Date().toLocaleString('id-ID');
+                    saveDatabase(`Sinkronisasi Google Sheets berhasil (${importedCount} item baru)`);
+                    showToast(`Sinkronisasi selesai! ${importedCount} data baru ditambahkan.`);
+                    renderAdminDatabase(document.getElementById('admin-content-area'));
+                }
+            } catch (err) {
+                showToast('Spreadsheet bersifat privat/terbatas. Gunakan form Kelola Produk untuk input manual.', 'warning');
+            }
+        }
+
+        function saveSupabaseConfig(e) {
+            e.preventDefault();
+            db.integration_config.supabase_url = document.getElementById('sb-url').value.trim();
+            db.integration_config.supabase_anon_key = document.getElementById('sb-key').value.trim();
+            saveDatabase('Memperbarui konfigurasi koneksi Supabase');
+            initSupabaseClient();
+            showToast('Konfigurasi Supabase disimpan!');
+        }
+
+        function copySQLSchema() {
+            const text = document.getElementById('sql-schema-code').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Skema SQL PostgreSQL & RLS berhasil disalin!');
+        }
+
+        function exportDatabaseJSON() {
+            const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-kios-terang-tani-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // 12. MANAJEMEN ADMINISTRATOR (Internal Only - No Public Registration)
+        function renderAdminUsers(area) {
+            area.innerHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 max-w-3xl space-y-5">
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Manajemen Hak Akses Administrator</h3>
+                        <p class="text-xs text-slate-500 mt-1">Hanya administrator berwenang yang dapat menambahkan akun pengelola baru.</p>
+                    </div>
+                    <form onsubmit="addAdminUserForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="adm-name" required placeholder="Nama Lengkap Admin" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input type="email" id="adm-email" required placeholder="Email Administrator" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="py-2.5 px-4 rounded-xl bg-agri-800 text-white font-bold text-sm">+ Tambah Admin</button>
+                    </form>
+
+                    <div class="divide-y divide-slate-100 border-t border-slate-100 pt-3">
+                        ${db.administrators.map(a => `
+                            <div class="py-3 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">${a.name}</p>
+                                    <p class="text-xs text-slate-500">${a.email} • <span class="text-agri-700 font-semibold">${a.role}</span></p>
+                                </div>
+                                ${db.administrators.length > 1 ? `<button onclick="removeAdminUser('${a.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Cabut Akses</button>` : '<span class="text-xs text-slate-400">Admin Utama</span>'}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function addAdminUserForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('adm-name').value.trim();
+            const email = document.getElementById('adm-email').value.trim().toLowerCase();
+            if (db.administrators.some(a => a.email === email)) {
+                showToast('Email administrator sudah terdaftar.', 'warning');
+                return;
+            }
+            db.administrators.push({ id: 'adm-' + Date.now(), name, email, role: 'Administrator', created_at: new Date().toISOString().split('T')[0] });
+            saveDatabase(`Menambahkan administrator baru: ${email}`);
+            showToast('Administrator baru berhasil ditambahkan!');
+            renderAdminUsers(document.getElementById('admin-content-area'));
+        }
+
+        function removeAdminUser(id) {
+            db.administrators = db.administrators.filter(a => a.id !== id);
+            saveDatabase('Mencabut hak akses administrator');
+            showToast('Hak akses administrator dicabut.');
+            renderAdminUsers(document.getElementById('admin-content-area'));
+        }
+
+        // =====================================================================
+        // SCROLL REVEAL & INITIALIZATION
+        // =====================================================================
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSupabaseClient();
+            renderPublicWebsite();
+            updateLocalBusinessSchema();
+            initScrollReveal();
+
+            // Check URL hash or path for /admin/login route
+            if (window.location.hash.includes('admin') || window.location.pathname.includes('/admin/login')) {
+                openAdminRoute();
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+            if (window.location.hash.includes('admin') || window.location.pathname.includes('/admin/login')) {
+                openAdminRoute();
+            } else {
+                closeAdminRoute();
+            }
+        });
+    </script>
+</body>
+</html>
